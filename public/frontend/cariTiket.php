@@ -22,14 +22,11 @@
         }
     </style>
 </head>
-<body class="bg-[#F0F4F8] min-h-screen text-slate-700 antialiased flex flex-col">
- 
+<body class="bg-[#F0F4F8] min-h-screen text-slate-700 antialiased flex flex-col">`
+    <?php include 'navbar.php';?>
     <!-- Header -->
     <header class="bg-damri-navy w-full flex justify-between items-center">
-        <div class="max-w-6xl px-4 sm:px-6 lg:px-8 pt-5 pb-16 sm:pb-25 flex flex-col ml-[90px]">
-            <a href="index.php" class="inline-flex itsems-center gap-2 text-sm text-blue-100 hover:text-white self-start">
-                <i class="fa-solid fa-arrow-left text-xs"></i> Kembali ke beranda
-            </a>
+        <div class="max-w-6xl px-4 sm:px-6 lg:px-8 pb-16 sm:pb-25 flex flex-col ml-[90px]">
             <h1 class="mt-5 text-2xl sm:text-3xl font-bold text-white">Cari tiket bus kampus</h1>
             <p class="mt-1 text-sm sm:text-base text-blue-100">DAMRI Unsri antara Bukit dan Indralaya.</p>
         </div>

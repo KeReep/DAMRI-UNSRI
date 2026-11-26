@@ -5,12 +5,12 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 $menu = [
-    'Beranda'     => '#beranda',
-    'Pesan Tiket' => '#pesan',
-    'Jadwal'      => '#jadwal',
-    'Rute'        => '#rute',
-    'Informasi'   => '#informasi',
-    'Kontak'      => '#kontak',
+    'Beranda'     => 'index.php#beranda',
+    'Cari Tiket'  => 'cariTiket.php',
+    'Jadwal'      => 'index.php#jadwal',
+    'Rute'        => 'index.php#rute',
+    'Informasi'   => 'index.php#informasi',
+    'Kontak'      => 'index.php#kontak',
 ];
 
 $linkClass = 'nav-link relative text-slate-600 text-mdf hover:text-amber-500 transition-colors duration-300
