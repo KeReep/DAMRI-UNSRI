@@ -1,91 +1,176 @@
- $(document).ready(function() {
-            // 1. Ambil Parameter dari URL (yang dikirim dari halaman cari tiket)
-            const urlParams = new URLSearchParams(window.location.search);
-            const asal = urlParams.get('asal') || 'Halte Unsri Bukit';
-            const tujuan = urlParams.get('tujuan') || 'Terminal Unsri Indralaya';
-            const jam = urlParams.get('jam') || '08:00';
+$(document).ready(function () {
+    // 1. Ambil parameter dari URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const asal = urlParams.get('asal') || 'Halte Unsri Bukit';
+    const tujuan = urlParams.get('tujuan') || 'Terminal Unsri Indralaya';
+    const jam = urlParams.get('jam') || '08:00';
 
-            // Tampilkan info rute di header
-            $('#headerTitle').text(`${asal} → ${tujuan}`);
-            $('#routeSub').text(`Jadwal Berangkat: ${jam} WIB | Rute Aktif`);
-            
-            const koordinatBukit = L.latLng(-2.9761, 104.7455); 
-            const koordinatIndralaya = L.latLng(-3.2185, 104.6502);
+    // Tampilkan info rute di header
+    $('#headerTitle').html(`<div class = "flex justify-center items-center gap-[10px]">
+        ${asal} <div class = "h-[1.5px] w-[50px] bg-white "></div> ${tujuan}
+        </div>`);
+    $('#routeSub').text(`Jadwal Berangkat: ${jam} WIB`);
 
-            let titikAsal = asal.includes('Bukit') ? koordinatBukit : koordinatIndralaya;
-            let titikTujuan = tujuan.includes('Bukit') ? koordinatBukit : koordinatIndralaya;
+    // 2. Koordinat halte utama
+    const koordinatBukit = L.latLng(-2.9761, 104.7455);
+    const koordinatIndralaya = L.latLng(-3.2185, 104.6502);
 
-            // 3. Inisialisasi Peta Leaflet
-            const map = L.map('map').setView([-3.0973, 104.6978], 13);
+    function resolveKoordinat(namaHalte, fallback) {
+        const teks = (namaHalte || '').toLowerCase();
+        if (teks.includes('bukit')) return koordinatBukit;
+        if (teks.includes('indralaya')) return koordinatIndralaya;
+        return fallback;
+    }
 
-            L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-                maxZoom: 19
-            }).addTo(map);
+    const titikAsal = resolveKoordinat(asal, koordinatBukit);
+    const titikTujuan = resolveKoordinat(tujuan, koordinatIndralaya);
 
-            // Tambahkan Garis Rute Perjalanan (Routing Machine)
-            L.Routing.control({
-                waypoints: [titikAsal, titikTujuan],
-                routeWhileDragging: false,
-                addWaypoints: false,
-                draggableWaypoints: false,
-                fitSelectedRoutes: true,
-                show: false // Menyembunyikan kotak petunjuk teks rute di pojok peta agar bersih
-            }).addTo(map);
+    // 3. Inisialisasi peta Leaflet
+    const map = L.map('map').setView([-3.0973, 104.6978], 13);
 
-            let busMarker;
-            let accuracyCircle;
-            let firstReload = true;
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
 
-            // 4. Endpoint Firebase RTDB milikmu
-            const firebaseURL = "https://bis-tracking-default-rtdb.asia-southeast1.firebasedatabase.app/lokasi.json";
-
-            // 5. Fungsi Ambil Lokasi Real-Time Bus dari Firebase
-            async function ambilLokasiBus() {
-                try {
-                    let data = await $.ajax({
-                        url: firebaseURL,
-                        type: "GET",
-                        dataType: "json"
-                    });
-                    if(data && data.latitude && data.longitude){
-                        const currentLatLng = [data.latitude, data.longitude];
-
-                        // Buat atau Update Marker Posisi Bus
-                        if(busMarker){
-                            busMarker.setLatLng(currentLatLng);   
-                        } else {
-                            busMarker = L.marker(currentLatLng).addTo(map)
-                                .bindPopup("<b>Bus DAMRI Unsri</b><br>Status: Dalam Perjalanan").openPopup();
-                        }
-
-                        // Buat atau Update Lingkaran Akurasi Sinyal GPS
-                        if(accuracyCircle){
-                            accuracyCircle.setLatLng(currentLatLng);
-                            accuracyCircle.setRadius(data.akurasi || 20);
-                        } else {
-                            accuracyCircle = L.circle(currentLatLng, {
-                                radius: data.akurasi || 20,
-                                color: '#1E3A8A',
-                                fillColor: '#3B82F6',
-                                fillOpacity: 0.2
-                            }).addTo(map);
-                        }
-
-                        // Fokus otomatis ke posisi bus saat pertama kali data masuk
-                        if(firstReload === true){
-                            map.setView(currentLatLng, 15);
-                            firstReload = false;
-                        }
-
-                        $('#busStatusBadge').text('Bus Aktif (Live GPS)').removeClass('bg-slate-400 bg-red-500').addClass('bg-emerald-500');
-                    }
-                } catch (error) {
-                    $('#busStatusBadge').text('Gagal Terhubung GPS').removeClass('bg-emerald-500 bg-slate-400').addClass('bg-red-500');
-                    console.error("Gagal terhubung ke Firebase:", error);
-                }
+    // Garis rute perjalanan berwarna kuning
+    if (L.Routing && typeof L.Routing.control === 'function') {
+        const routingControl = L.Routing.control({
+            waypoints: [titikAsal, titikTujuan],
+            routeWhileDragging: false,
+            addWaypoints: false,
+            draggableWaypoints: false,
+            fitSelectedRoutes: true,
+            show: false,
+            lineOptions: {
+                styles: [
+                    { color: '#172554', opacity: 0.35, weight: 9 },
+                    { color: '#F59E0B', opacity: 0.95, weight: 6 }
+                ]
             }
+        }).addTo(map);
 
-            // Polling posisi bus setiap 3 detik
-            setInterval(ambilLokasiBus, 3000);
-            ambilLokasiBus(); // Panggil sekali di awal
+        routingControl.on('routingerror', function (err) {
+            console.warn('Gagal memuat jalur rute:', err);
         });
+    }
+
+    // Ikon bus kustom menggunakan Leaflet divIcon + Font Awesome
+    const busIcon = L.divIcon({
+        className: 'custom-bus-marker',
+        html: `
+            <div style="
+                width: 40px;
+                height: 40px;
+                border-radius: 9999px;
+                background-color: #1E3A8A;
+                border: 3px solid #F59E0B;
+                color: #FBBF24;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 6px 14px rgba(15, 23, 42, 0.35);
+                font-size: 18px;
+            ">
+                <i class="fa-mosaic fa-solid fa-bus"></i>
+            </div>
+        `,
+        iconSize: [40, 40],
+        iconAnchor: [20, 20],
+        popupAnchor: [0, -20]
+    });
+
+    let busMarker = null;
+    let accuracyCircle = null;
+    let firstReload = true;
+
+    function setBusStatus(text, badgeClass) {
+        $('#busStatusBadge')
+            .text(text)
+            .removeClass('bg-slate-400 bg-emerald-500 bg-red-500 bg-amber-500')
+            .addClass(badgeClass);
+    }
+
+    function perbaruiIconBusDariGPS(lat, lng, akurasiMeter) {
+        const akurasi = Number.isFinite(akurasiMeter) && akurasiMeter > 0 ? akurasiMeter : 20;
+        const posisiGPS = [lat, lng];
+        const popupHtml = `
+            <b>Posisi Bus (GPS Perangkat)</b><br>
+            Lat: ${lat.toFixed(6)}, Lng: ${lng.toFixed(6)}<br>
+            <small>Akurasi: ±${Math.round(akurasi)} m</small>
+        `;
+
+        // Pindahkan atau buat ikon bus tepat pada latitude & longitude dari watchPosition
+        if (busMarker) {
+            busMarker.setLatLng(posisiGPS).setPopupContent(popupHtml);
+        } else {
+            busMarker = L.marker(posisiGPS, { icon: busIcon })
+                .addTo(map)
+                .bindPopup(popupHtml)
+                .openPopup();
+        }
+
+        // Perbarui atau buat lingkaran radius akurasi di titik GPS yang sama
+        if (accuracyCircle) {
+            accuracyCircle.setLatLng(posisiGPS);
+            accuracyCircle.setRadius(akurasi);
+        } else {
+            accuracyCircle = L.circle(posisiGPS, {
+                radius: akurasi,
+                color: '#1E3A8A',
+                fillColor: '#3B82F6',
+                fillOpacity: 0.2
+            }).addTo(map);
+        }
+
+        if (firstReload) {
+            map.setView(posisiGPS, 15);
+            firstReload = false;
+        }
+
+        setBusStatus('GPS Web Aktif', 'bg-emerald-500');
+    }
+
+    // 4. Pantau latitude & longitude langsung dari geolocation.watchPosition
+    function mulaiPantauLokasiWeb() {
+        if (!('geolocation' in navigator)) {
+            setBusStatus('Browser Tidak Mendukung GPS', 'bg-red-500');
+            return;
+        }
+
+        setBusStatus('Meminta Izin Lokasi...', 'bg-amber-500');
+
+        navigator.geolocation.watchPosition(
+            function (position) {
+                const lat = Number(position.coords.latitude);
+                const lng = Number(position.coords.longitude);
+                const akurasi = Number(position.coords.accuracy);
+
+                if (Number.isFinite(lat) && Number.isFinite(lng)) {
+                    perbaruiIconBusDariGPS(lat, lng, akurasi);
+                } else {
+                    setBusStatus('Koordinat Tidak Valid', 'bg-amber-500');
+                }
+            },
+            function (error) {
+                console.error('Error Geolocation:', error);
+                if (error.code === error.PERMISSION_DENIED) {
+                    setBusStatus('Izin Lokasi Ditolak', 'bg-red-500');
+                } else if (error.code === error.POSITION_UNAVAILABLE) {
+                    setBusStatus('Sinyal GPS Tidak Tersedia', 'bg-amber-500');
+                } else if (error.code === error.TIMEOUT) {
+                    setBusStatus('Waktu Ambil Lokasi Habis', 'bg-amber-500');
+                } else {
+                    setBusStatus('Gagal Mengambil Lokasi', 'bg-red-500');
+                }
+            },
+            {
+                enableHighAccuracy: true,
+                maximumAge: 2000,
+                timeout: 10000
+            }
+        );
+    }
+
+    mulaiPantauLokasiWeb();
+});

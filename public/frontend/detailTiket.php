@@ -40,8 +40,9 @@
     <div id="map" class="flex-1 w-full h-[85vh] relative z-0"></div>
 
     <!-- Script Utama Peta & Firebase -->
-    <script src = "js/cariTiket.js">
+    <script src = "js/cariTiket.js"></script>
+    <script src = "js/detailTiket.js"></script>
        
-    </script>
+    
 </body>
 </html>
