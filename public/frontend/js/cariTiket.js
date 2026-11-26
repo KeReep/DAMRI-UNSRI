@@ -45,17 +45,17 @@
             $('#busListContainer').html(filtered.map(b => {
                 let isFull = b.sisa === 0;
                 return `
-                <article class="bus-card p-4 sm:p-6 hover:bg-slate-50 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <article class="bus-card p-4 sm:p-6 hover:bg-slate-50 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 ">
                     
                     <!-- Kiri: Jam & Rute -->
-                    <div class="flex items-center gap-4 flex-1">
+                    <div class="flex items-center gap-4  w-[100px]">
                         <div class="flex flex-col">
                             <p class="text-xl font-bold text-slate-900">${b.jam}</p>
                             <p class="text-xs font-semibold text-slate-500">${singkatan[b.asal]}</p>
                         </div>
                         <div class="flex-1 flex flex-col items-center px-2">
                             <p class="text-xs font-bold text-amber-700">${b.durasi} menit</p>
-                            <div class="my-1.5 h-px bg-slate-300 w-full relative"></div>
+                            <div class="my-1.5 h-px bg-slate-300 w-[150px] relative"></div>
                             <p class="text-xs text-slate-400">${b.via}</p>
                         </div>
                         <div class="flex flex-col text-right lg:text-left">
@@ -65,12 +65,14 @@
                     </div>
 
                     <!-- Tengah 1: Status Bus -->
-                    <div class="flex flex-col min-w-[160px]">
+                    <div class = "flex justify-center items-center ml-[300px]  ">
+                    <div class="flex flex-col min-w-[160px]  relative right-[40px] ">
                         <p class="font-bold text-slate-800">DAMRI Executive</p>
                         <p class="text-sm text-slate-500 font-medium flex items-center gap-1.5 mt-0.5">
                             <span class="h-1.5 w-1.5 rounded-full ${b.color}"></span>${b.status}
                         </p>
                     </div>
+                    </div
 
                     <!-- Tengah 2: Kursi -->
                     <div class="flex flex-col min-w-[140px]">

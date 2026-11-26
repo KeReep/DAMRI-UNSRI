@@ -178,7 +178,9 @@
         </div>
     </div>
 
+    <?php include 'footer.php'?>
+
     <!-- Script JavaScript -->
-    <script src = "js/cariTiket.js"></script>
+    <script src="js/cariTiket.js?v=1.1"></script>
 </body>
 </html>
