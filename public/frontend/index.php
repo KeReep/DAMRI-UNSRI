@@ -181,7 +181,6 @@
         <section id="lokasi" class="bg-white py-16">
             <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col">
                 <div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-10 space-y-2 reveal-item">
-                    <span class="px-3 py-1 bg-amber-100 text-amber-700 font-bold text-xs rounded-full inline-block">Lokasi</span>
                     <h2 class="text-2xl sm:text-3xl font-bold text-damri-navy">Titik Kampus UNSRI</h2>
                     <p class="text-xs text-slate-500">Lihat lokasi Kampus Indralaya dan Kampus Bukit Palembang.</p>
                 </div>
@@ -217,7 +216,6 @@
         <section id="jadwal" class="py-16 bg-slate-100">
             <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col">
                 <div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-12 space-y-2 reveal-item">
-                    <span class="px-3 py-1 bg-amber-100 text-amber-700 font-bold text-xs rounded-full inline-block">Jadwal</span>
                     <h2 class="text-2xl sm:text-3xl font-bold text-damri-navy">Operasional DAMRI UNSRI</h2>
                     <p class="text-xs text-slate-500">Jadwal DAMRI UNSRI berlaku Senin - Jumat.</p>
                 </div>
@@ -365,57 +363,75 @@
         </section>
 
         <!-- Section Informasi Keunggulan -->
-        <section id="informasi" class="py-20 bg-white">
-            <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
-                <div class="flex flex-wrap gap-6">
-                    <div class="flex-1 min-w-[240px] p-6 rounded-2xl bg-slate-50/70 border border-slate-100 flex items-start gap-4 shadow-sm reveal-item">
-                        <div class="w-12 h-12 rounded-xl bg-damri-navy/10 text-damri-navy flex items-center justify-center shrink-0 text-lg">
-                            <i class="fa-solid fa-ticket"></i>
-                        </div>
-                        <div class="flex flex-col space-y-1">
-                            <h4 class="font-bold text-sm text-slate-800">Pemesanan Online</h4>
-                            <p class="text-xs text-slate-500 leading-relaxed">Pesan tiket kapan saja dan di mana saja.</p>
-                        </div>
-                    </div>
+<section id="informasi" class="py-12 bg-white">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="reveal-item rounded-3xl bg-damri-navy text-white p-6 sm:p-8 lg:p-10 shadow-xl overflow-hidden relative">
+            <!-- Aksen dekoratif tipis di pojok -->
+            <div class="hidden xl:block absolute -right-16 -top-16 w-64 h-64 rounded-full bg-damri-amber/10 pointer-events-none"></div>
 
-                    <div class="flex-1 min-w-[240px] p-6 rounded-2xl bg-slate-50/70 border border-slate-100 flex items-start gap-4 shadow-sm reveal-item">
-                        <div class="w-12 h-12 rounded-xl bg-damri-navy/10 text-damri-navy flex items-center justify-center shrink-0 text-lg">
-                            <i class="fa-solid fa-clock"></i>
-                        </div>
-                        <div class="flex flex-col space-y-1">
-                            <h4 class="font-bold text-sm text-slate-800">Jadwal Terpercaya</h4>
-                            <p class="text-xs text-slate-500 leading-relaxed">Jadwal keberangkatan tepat waktu.</p>
-                        </div>
-                    </div>
+            <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-white/15">
+                <div class="flex flex-wrap items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-damri-amber text-damri-navy text-[11px] font-black uppercase tracking-wider">
+                        DAMRI UNSRI
+                    </span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+                        Ayoo naik DAMRI!
+                    </h3>
+                </div>
+                <p class="text-xs sm:text-sm text-blue-100/90 max-w-xl">
+                    Dari cek jadwal, booking kursi, sampai simpan e-tiket buat perjalanan rutin kampus—semuanya dibuat sesimpel mungkin.
+                </p>
+            </div>
 
-                    <div class="flex-1 min-w-[240px] p-6 rounded-2xl bg-slate-50/70 border border-slate-100 flex items-start gap-4 shadow-sm reveal-item">
-                        <div class="w-12 h-12 rounded-xl bg-damri-navy/10 text-damri-navy flex items-center justify-center shrink-0 text-lg">
-                            <i class="fa-solid fa-wallet"></i>
-                        </div>
-                        <div class="flex flex-col space-y-1">
-                            <h4 class="font-bold text-sm text-slate-800">Pembayaran Aman</h4>
-                            <p class="text-xs text-slate-500 leading-relaxed">Transaksi aman dengan berbagai metode pembayaran.</p>
-                        </div>
+            <div class="relative pt-8 flex flex-wrap gap-4 lg:gap-5">
+                <div class="flex-1 min-w-[260px] rounded-2xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 p-5 transition-colors flex flex-col justify-between gap-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-widest text-damri-amber">01 · Booking</span>
+                        <i class="fa-solid fa-ticket text-damri-amber/80"></i>
                     </div>
+                    <p class="text-sm font-semibold leading-snug text-white">
+                        Pesan kursi kapan saja sebelum berangkat ke halte tanpa antre dadakan.
+                    </p>
+                </div>
 
-                    <div class="flex-1 min-w-[240px] p-6 rounded-2xl bg-slate-50/70 border border-slate-100 flex items-start gap-4 shadow-sm reveal-item">
-                        <div class="w-12 h-12 rounded-xl bg-damri-navy/10 text-damri-navy flex items-center justify-center shrink-0 text-lg">
-                            <i class="fa-solid fa-headset"></i>
-                        </div>
-                        <div class="flex flex-col space-y-1">
-                            <h4 class="font-bold text-sm text-slate-800">Bantuan 24/7</h4>
-                            <p class="text-xs text-slate-500 leading-relaxed">Layanan pelanggan siap membantu Anda.</p>
-                        </div>
+                <div class="flex-1 min-w-[260px] rounded-2xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 p-5 transition-colors flex flex-col justify-between gap-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-widest text-damri-amber">02 · Jadwal</span>
+                        <i class="fa-solid fa-route text-damri-amber/80"></i>
                     </div>
+                    <p class="text-sm font-semibold leading-snug text-white">
+                        Acuan keberangkatan rutin kampus via Tol Palindra biar estimasi waktu makin jelas.
+                    </p>
+                </div>
+
+                <div class="flex-1 min-w-[260px] rounded-2xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 p-5 transition-colors flex flex-col justify-between gap-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-widest text-damri-amber">03 · Bayar</span>
+                        <i class="fa-solid fa-wallet text-damri-amber/80"></i>
+                    </div>
+                    <p class="text-sm font-semibold leading-snug text-white">
+                        Tarif ramah mahasiswa dengan opsi pembayaran digital yang praktis.
+                    </p>
+                </div>
+
+                <div class="flex-1 min-w-[260px] rounded-2xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 p-5 transition-colors flex flex-col justify-between gap-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-widest text-damri-amber">04 · E-Tiket</span>
+                        <i class="fa-solid fa-qrcode text-damri-amber/80"></i>
+                    </div>
+                    <p class="text-sm font-semibold leading-snug text-white">
+                        Barcode langsung siap dicek dari riwayat tiket dan bisa dicetak kapan saja.
+                    </p>
                 </div>
             </div>
-        </section>
+        </div>
+    </div>
+</section>
 
         <!-- Section Interior Bus -->
         <section id="interior" class="py-20 bg-white">
             <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col">
                 <div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-12 space-y-2 reveal-item">
-                    <span class="px-3 py-1 bg-amber-100 text-amber-700 font-bold text-xs rounded-full inline-block">Fasilitas Bus</span>
                     <h2 class="text-2xl sm:text-3xl font-bold text-damri-navy">Kenyamanan Interior Bus DAMRI</h2>
                     <p class="text-xs text-slate-500">Rasakan pengalaman perjalanan kampus yang bersih, aman, dan nyaman dengan berbagai fasilitas penunjang.</p>
                 </div>
@@ -494,7 +510,6 @@
                     </div>
 
                     <div class="w-full lg:w-1/2 flex flex-col space-y-4 reveal-item">
-                        <span class="px-3 py-1 bg-amber-100 text-amber-700 font-bold text-xs rounded-full inline-block self-start">Tentang Layanan</span>
                         <h2 class="text-2xl sm:text-3xl font-bold text-damri-navy leading-tight">
                             Solusi Transportasi Resmi & Terintegrasi Mahasiswa UNSRI
                         </h2>
