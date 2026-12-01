@@ -41,7 +41,7 @@
 
     <!-- Script Utama Peta & Firebase -->
     <script src = "js/cariTiket.js"></script>
-    <script src = "js/detailTiket.js"></script>
+    <script src = "js/detailTiket.js?v=1.1"></script>
        
     
 </body>

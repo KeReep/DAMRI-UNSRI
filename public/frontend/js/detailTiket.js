@@ -45,7 +45,7 @@ $(document).ready(function () {
             lineOptions: {
                 styles: [
                     { color: '#172554', opacity: 0.35, weight: 9 },
-                    { color: '#F59E0B', opacity: 0.95, weight: 6 }
+                    { color: '#00008B', opacity: 0.95, weight: 6 }
                 ]
             }
         }).addTo(map);

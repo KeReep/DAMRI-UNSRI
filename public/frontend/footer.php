@@ -18,7 +18,7 @@
                         </p>
                     </div>
     
-                    <div class="w-full sm:w-auto md:flex-1 lg:max-w-[200px] flex flex-col space-y-2">
+                    <div class="w-full sm:w-auto mdgi:flex-1 lg:max-w-[200px] flex flex-col space-y-2">
                         <h5 class="text-damri-amber font-bold text-xs tracking-wider uppercase">Tautan Cepat</h5>
                         <ul class="flex flex-col space-y-1.5 text-xs text-slate-400">
                             <li><a href="#beranda" class="footer text-white hover:text-gray-400 transition-colors text-xs">Beranda</a></li>

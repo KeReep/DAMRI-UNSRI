@@ -57,7 +57,7 @@
                 </div>
             </div>
  
-            <button type="button" id="swapRouteBtn" class="h-11 w-11 self-center rounded-md border border-slate-300 bg-white text-navy hover:bg-slate-50 flex items-center justify-center shrink-0">
+            <button type="button" id="swapRouteBtn" class="h-11 w-11 self-center rounded-md border border-slate-300 bg-white text-navy hover:bg-slate-50 flex items-center justify-center shrink-0 mt-[25px]">
                 <i class="fa-solid fa-arrow-right-arrow-left text-sm rotate-90 md:rotate-0"></i>
             </button>
  
@@ -148,17 +148,19 @@
     <!-- MODAL E-TIKET -->
     <div id="ticketDetailModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4" style="display: none;" role="dialog">
         <div class="max-h-[92vh] w-full max-w-sm flex flex-col overflow-y-auto rounded-lg bg-white shadow-xl">
-            <div class="flex items-start justify-between bg-navy px-5 py-4 text-white">
+            <div class="flex items-start justify-between bg-damri-navy px-5 py-4 text-white">
                 <div class="flex flex-col">
                     <p class="text-sm font-semibold text-emerald-300"><i class="fa-solid fa-circle-check"></i> Pemesanan berhasil</p>
-                    <h3 class="mt-1 text-lg font-bold">E-tiket DAMRI Unsri</h3>
+                    <h3 class="mt-1 text-lg font-bold text-white">E-tiket DAMRI Unsri</h3>
                 </div>
-                <button type="button" id="closeTicketModalBtn" class="no-print h-8 w-8 rounded-md text-blue-100 hover:bg-white/10 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" id="closeTicketModalBtn" class="no-print h-8 w-8 rounded-md text-blue-100 hover:bg-white/10 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
             <div class="p-5 flex flex-col gap-4">
-                <div class="rounded-md border border-slate-200 bg-slate-50 py-3 flex flex-col items-center justify-center text-center">
-                    <svg id="barcodeElement"></svg>
-                    <p id="ticketCodeText" class="mt-1 font-bold tracking-widest text-slate-600 text-sm">DMR-000000</p>
+                <div class="rounded-md border border-slate-200 bg-slate-50 py-3 px-2 flex flex-col items-center justify-center text-center min-h-[96px]">
+                    <svg id="barcodeElement" class="max-w-full"></svg>
+                    <p id="ticketCodeText" class="mt-1 font-bold tracking-widest text-slate-700 text-sm">DMR-000000</p>
                 </div>
                 <div class="flex justify-between text-sm">
                     <div class="flex flex-col"><p class="text-xs text-slate-500 font-semibold">Dari</p><p id="ticketAsal" class="font-bold text-slate-800"></p></div>
@@ -167,13 +169,13 @@
                 <div class="flex flex-col gap-2 border-t border-dashed border-slate-300 pt-4 text-sm">
                     <div class="flex justify-between">
                         <div class="flex flex-col"><span class="text-xs text-slate-500">Jam berangkat</span><span id="ticketJam" class="font-bold text-slate-800"></span></div>
-                        <div class="flex flex-col text-right"><span class="text-xs text-slate-500">Metode Bayar</span><span id="ticketMetode" class="font-bold text-navy"></span></div>
+                        <div class="flex flex-col text-right"><span class="text-xs text-slate-500">Metode Bayar</span><span id="ticketMetode" class="font-bold text-damri-navy"></span></div>
                     </div>
                 </div>
             </div>
             <div class="no-print flex gap-2 border-t border-slate-200 p-4">
                 <button type="button" onclick="window.print()" class="h-11 flex-1 rounded-md border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cetak</button>
-                <button type="button" id="finishTicketBtn" class="h-11 flex-1 rounded-md bg-navy text-sm font-bold text-white shadow-sm">Selesai</button>
+                <button type="button" id="finishTicketBtn" class="h-11 flex-1 rounded-md bg-damri-navy hover:bg-damri-navyLight text-sm font-bold text-white shadow-sm transition-colors">Selesai</button>
             </div>
         </div>
     </div>
@@ -181,6 +183,6 @@
     <?php include 'footer.php'?>
 
     <!-- Script JavaScript -->
-    <script src="js/cariTiket.js?v=1.1"></script>
+    <script src="js/cariTiket.js?v=1.2"></script>
 </body>
 </html>
