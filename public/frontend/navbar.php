@@ -13,16 +13,16 @@ $menu = [
     'Kontak'      => 'index.php#kontak',
 ];
 
-$linkClass = 'nav-link relative text-slate-600 text-mdf hover:text-amber-500 transition-colors duration-300
+$linkClass = 'nav-link relative text-slate-600 text-sm hover:text-amber-500 transition-colors duration-300
               after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-0
               after:bg-amber-500 after:transition-all after:duration-300
               hover:after:w-full focus:text-amber-500 focus:after:w-full';
 ?>
 
 <header class="sticky top-0 z-50 bg-white shadow-sm border-b border-slate-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between">
             
-        <a href="index.php" class="flex items-center gap-2">
+        <a href="index.php" class="flex items-center gap-2 shrink-0">
             <img src="../images/logo_damri.png" class="w-[130px] h-[45px] object-contain shrink-0" alt="Logo DAMRI">
             <span class="text-3xl font-black tracking-tight text-amber-500">UNSRI</span>
         </a>
@@ -34,7 +34,7 @@ $linkClass = 'nav-link relative text-slate-600 text-mdf hover:text-amber-500 tra
         </nav>
 
         <!-- Bagian User / Auth Section -->
-        <div class="hidden md:flex items-center">
+        <div class="hidden md:flex items-center shrink-0">
             <?php if (isset($_SESSION['user_id'])): ?>
                 <!-- JIKA SUDAH LOGIN -->
                 <div class="relative group inline-block">
@@ -60,12 +60,12 @@ $linkClass = 'nav-link relative text-slate-600 text-mdf hover:text-amber-500 tra
             <?php endif; ?>
         </div>
 
-        <button id="humberger" class="md:hidden p-2 text-slate-600 hover:bg-slate-100 rounded-lg">
+        <button type="button" id="humberger" class="md:hidden p-2 text-slate-600 hover:bg-slate-100 rounded-lg">
             <i class="fa-solid fa-bars text-xl"></i>
         </button>
     </div>
 
-    <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-100 px-4 pt-2 pb-5 space-y-3 transition-all duration-300">
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-100 px-4 sm:px-6 pt-2 pb-5 space-y-3 transition-all duration-300">
         <?php foreach ($menu as $label => $href): ?>
             <a href="<?= $href ?>" class="mobile-nav-link block py-1.5 text-slate-600 font-medium hover:text-amber-500 transition-colors duration-300">
                 <?= $label ?>

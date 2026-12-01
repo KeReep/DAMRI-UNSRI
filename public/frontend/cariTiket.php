@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-   <?php include 'head.php';?>
-     
+    <?php include 'head.php'; ?>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,36 +17,38 @@
             #ticketDetailModal { position: absolute; inset: 0; background: #fff; }
             .no-print { display: none !important; }
         }
-        .btn:hover{
-            transform : scale(1.05);
+        .btn:hover {
+            transform: scale(1.05);
         }
     </style>
 </head>
-<body class="bg-[#F0F4F8] min-h-screen text-slate-700 antialiased flex flex-col">`
-    <?php include 'navbar.php';?>
-    <!-- Header -->
-    <header class="bg-damri-navy w-full flex justify-between items-center">
-        <div class="max-w-6xl px-4 sm:px-6 lg:px-8 pb-16 sm:pb-25 flex flex-col ml-[90px]">
-            <h1 class="mt-5 text-2xl sm:text-3xl font-bold text-white">Cari tiket bus kampus</h1>
-            <p class="mt-1 text-sm sm:text-base text-blue-100">DAMRI Unsri antara Bukit dan Indralaya.</p>
-        </div>
-        <div class="flex lg:mr-[40px]">
-        <a href="history.php" class="block">
-        <button class="btn flex items-center justify-center w-[130px] h-[35px] lg:w-[163px] bg-damri-amber hover:bg-damri-amberHover transition-all duration-200 px-[10px] rounded-md shadow-md text-damri-navy">
-            <span class="mr-[6px] lg:mr-[8px] font-sans font-[600] text-[13px] lg:text-[16px] text-damri-navy whitespace-nowrap">History Tiket</span>
-            <i class="fa-solid fa-clock-rotate-left text-[16px] lg:text-[19px]"></i>
-        </button>
-    </a>
-</div>
+<body class="bg-[#F0F4F8] min-h-screen text-slate-700 antialiased flex flex-col">
+    <?php include 'navbar.php'; ?>
 
+    <!-- Header -->
+    <header class="bg-damri-navy w-full">
+        <div class="mx-auto max-w-[1440px] w-full px-4 sm:px-6 lg:px-10 pt-6 pb-16 sm:pb-24 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="flex flex-col">
+                <h1 class="text-2xl sm:text-3xl font-bold text-white">Cari tiket bus kampus</h1>
+                <p class="mt-1 text-sm sm:text-base text-blue-100">DAMRI Unsri antara Bukit dan Indralaya.</p>
+            </div>
+            <div class="flex shrink-0">
+                <a href="history.php" class="block">
+                    <button type="button" class="btn flex items-center justify-center w-[135px] h-[38px] lg:w-[168px] lg:h-[42px] bg-damri-amber hover:bg-damri-amberHover transition-all duration-200 px-3 rounded-md shadow-md text-damri-navy cursor-pointer">
+                        <span class="mr-2 font-sans font-semibold text-[13px] lg:text-[15px] text-damri-navy whitespace-nowrap">History Tiket</span>
+                        <i class="fa-solid fa-clock-rotate-left text-[15px] lg:text-[18px]"></i>
+                    </button>
+                </a>
+            </div>
+        </div>
     </header>
- 
-    <main class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-10 pb-16 flex flex-col gap-6 w-full">
- 
+
+    <main class="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 -mt-8 sm:-mt-12 pb-16 flex flex-col gap-6 w-full">
+
         <!-- Panel Pencarian (Flexbox) -->
-        <section class="bg-white rounded-lg border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col md:flex-row items-stretch md:items-end gap-3">
+        <section class="bg-white rounded-lg border border-slate-200 shadow-sm p-4 sm:p-6 flex flex-col md:flex-row items-stretch md:items-end gap-3 lg:gap-4">
             <div class="flex-1 flex flex-col">
-                <label class="block text-sm font-semibold text-slate-700 mb-1.5">Dari</label>
+                <label for="asalSelect" class="block text-sm font-semibold text-slate-700 mb-1.5">Dari</label>
                 <div class="relative flex items-center">
                     <i class="fa-solid fa-location-dot absolute left-3 text-amber-500 text-sm"></i>
                     <select id="asalSelect" class="h-11 w-full appearance-none rounded-md border border-slate-300 bg-white pl-9 pr-9 text-sm font-medium cursor-pointer">
@@ -56,15 +58,15 @@
                     <i class="fa-solid fa-chevron-down absolute right-3 text-xs text-slate-400 pointer-events-none"></i>
                 </div>
             </div>
- 
-            <button type="button" id="swapRouteBtn" class="h-11 w-11 self-center rounded-md border border-slate-300 bg-white text-navy hover:bg-slate-50 flex items-center justify-center shrink-0 mt-[25px]">
+
+            <button type="button" id="swapRouteBtn" title="Tukar rute" class="h-11 w-11 self-center md:self-end rounded-md border border-slate-300 bg-white text-damri-navy hover:bg-slate-50 flex items-center justify-center shrink-0 cursor-pointer">
                 <i class="fa-solid fa-arrow-right-arrow-left text-sm rotate-90 md:rotate-0"></i>
             </button>
- 
+
             <div class="flex-1 flex flex-col">
-                <label class="block text-sm font-semibold text-slate-700 mb-1.5">Ke</label>
+                <label for="tujuanSelect" class="block text-sm font-semibold text-slate-700 mb-1.5">Ke</label>
                 <div class="relative flex items-center">
-                    <i class="fa-solid fa-flag-checkered absolute left-3 text-navy text-sm"></i>
+                    <i class="fa-solid fa-flag-checkered absolute left-3 text-damri-navy text-sm"></i>
                     <select id="tujuanSelect" class="h-11 w-full appearance-none rounded-md border border-slate-300 bg-white pl-9 pr-9 text-sm font-medium cursor-pointer">
                         <option value="Terminal Unsri Indralaya" selected>Terminal Unsri Indralaya</option>
                         <option value="Halte Unsri Bukit">Halte Unsri Bukit</option>
@@ -72,9 +74,9 @@
                     <i class="fa-solid fa-chevron-down absolute right-3 text-xs text-slate-400 pointer-events-none"></i>
                 </div>
             </div>
- 
+
             <div class="flex-1 flex flex-col">
-                <label class="block text-sm font-semibold text-slate-700 mb-1.5">Jam berangkat</label>
+                <label for="jamInput" class="block text-sm font-semibold text-slate-700 mb-1.5">Jam berangkat</label>
                 <div class="relative flex items-center">
                     <i class="fa-regular fa-clock absolute left-3 text-emerald-600 text-sm"></i>
                     <select id="jamInput" class="h-11 w-full appearance-none rounded-md border border-slate-300 bg-white pl-9 pr-9 text-sm font-medium cursor-pointer">
@@ -96,21 +98,21 @@
                 </div>
             </div>
         </section>
- 
+
         <!-- Judul Hasil -->
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between">
             <div class="flex flex-col">
-                <h2 class="text-xl font-bold text-slate-900 ml-[40px]">Jadwal bus</h2>
-                <p id="resultSubtitle" class="text-sm text-slate-500 ml-[40px]">Menampilkan jadwal bus</p>
+                <h2 class="text-xl font-bold text-slate-900">Jadwal bus</h2>
+                <p id="resultSubtitle" class="text-sm text-slate-500">Menampilkan jadwal bus</p>
             </div>
         </div>
- 
+
         <!-- Wadah Daftar Bus -->
-        <div id="busListContainer" class="overflow-hidden rounded-lg border border-slate-200 bg-white flex flex-col">
+        <div id="busListContainer" class="overflow-hidden rounded-lg border border-slate-200 bg-white flex flex-col shadow-sm">
             <!-- Hasil generate JS muncul di sini -->
         </div>
     </main>
- 
+
     <!-- MODAL PILIH METODE PEMBAYARAN -->
     <div id="paymentModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4" style="display: none;" role="dialog">
         <div class="max-h-[92vh] w-full max-w-sm flex flex-col overflow-y-auto rounded-lg bg-white shadow-xl">
@@ -123,28 +125,28 @@
             </div>
             <div class="p-5 flex flex-col gap-3">
                 <label class="flex items-center gap-3 p-3 rounded-md border border-slate-200 hover:bg-slate-50 cursor-pointer">
-                    <input type="radio" name="metode" value="QRIS" checked class="text-navy">
+                    <input type="radio" name="metode" value="QRIS" checked class="text-damri-navy">
                     <div class="flex-1 flex flex-col text-sm"><p class="font-bold text-slate-900">QRIS</p><p class="text-xs text-slate-500">Scan via GoPay, OVO, Dana, dll</p></div>
                 </label>
                 <label class="flex items-center gap-3 p-3 rounded-md border border-slate-200 hover:bg-slate-50 cursor-pointer">
-                    <input type="radio" name="metode" value="Bank BCA" class="text-navy">
+                    <input type="radio" name="metode" value="Bank BCA" class="text-damri-navy">
                     <div class="flex-1 flex flex-col text-sm"><p class="font-bold text-slate-900">BCA (Transfer Bank)</p><p class="text-xs text-slate-500">Virtual Account / Transfer manual</p></div>
                 </label>
                 <label class="flex items-center gap-3 p-3 rounded-md border border-slate-200 hover:bg-slate-50 cursor-pointer">
-                    <input type="radio" name="metode" value="Bank Sumsel Babel" class="text-navy">
+                    <input type="radio" name="metode" value="Bank Sumsel Babel" class="text-damri-navy">
                     <div class="flex-1 flex flex-col text-sm"><p class="font-bold text-slate-900">Bank Sumsel Babel</p><p class="text-xs text-slate-500">Bank daerah resmi Sumatera Selatan</p></div>
                 </label>
                 <label class="flex items-center gap-3 p-3 rounded-md border border-slate-200 hover:bg-slate-50 cursor-pointer">
-                    <input type="radio" name="metode" value="DANA" class="text-navy">
+                    <input type="radio" name="metode" value="DANA" class="text-damri-navy">
                     <div class="flex-1 flex flex-col text-sm"><p class="font-bold text-slate-900">DANA</p><p class="text-xs text-slate-500">Pembayaran instan aplikasi DANA</p></div>
                 </label>
             </div>
             <div class="border-t border-slate-200 p-4">
-                <button type="button" id="confirmPaymentBtn" class="w-full h-11 rounded-md bg-amber-500 text-sm font-bold text-slate-900 hover:bg-amber-400 shadow-sm">Konfirmasi & Terbitkan Tiket</button>
+                <button type="button" id="confirmPaymentBtn" class="w-full h-11 rounded-md bg-amber-500 text-sm font-bold text-slate-900 hover:bg-amber-400 shadow-sm cursor-pointer">Konfirmasi & Terbitkan Tiket</button>
             </div>
         </div>
     </div>
- 
+
     <!-- MODAL E-TIKET -->
     <div id="ticketDetailModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4" style="display: none;" role="dialog">
         <div class="max-h-[92vh] w-full max-w-sm flex flex-col overflow-y-auto rounded-lg bg-white shadow-xl">
@@ -174,15 +176,15 @@
                 </div>
             </div>
             <div class="no-print flex gap-2 border-t border-slate-200 p-4">
-                <button type="button" onclick="window.print()" class="h-11 flex-1 rounded-md border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cetak</button>
-                <button type="button" id="finishTicketBtn" class="h-11 flex-1 rounded-md bg-damri-navy hover:bg-damri-navyLight text-sm font-bold text-white shadow-sm transition-colors">Selesai</button>
+                <button type="button" onclick="window.print()" class="h-11 flex-1 rounded-md border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">Cetak</button>
+                <button type="button" id="finishTicketBtn" class="h-11 flex-1 rounded-md bg-damri-navy hover:bg-damri-navyLight text-sm font-bold text-white shadow-sm transition-colors cursor-pointer">Selesai</button>
             </div>
         </div>
     </div>
 
-    <?php include 'footer.php'?>
+    <?php include 'footer.php'; ?>
 
     <!-- Script JavaScript -->
-    <script src="js/cariTiket.js?v=1.2"></script>
+    <script src="js/cariTiket.js?v=<?= time(); ?>"></script>
 </body>
 </html>

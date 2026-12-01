@@ -43,7 +43,7 @@
    <?php include 'navbar.php';?>
     <main id="beranda" class="flex-grow flex flex-col">
         <!-- Hero Section -->
-        <section class="relative bg-white pt-6 pb-20 overflow-hidden min-h-[480px] lg:min-h-[520px] flex items-center">
+        <section class="relative bg-white pt-6 pb-20 overflow-hidden min-h-[500px] lg:min-h-[560px] flex items-center">
             <div class="absolute inset-0 z-0 flex justify-end pointer-events-none">
                 <div class="relative w-full lg:w-3/4 h-full">
                     <img src="../images/lnding-page.jpeg" 
@@ -55,22 +55,22 @@
                 </div>
             </div>
        
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full flex flex-col lg:flex-row items-center gap-8">
+            <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10 w-full flex flex-col lg:flex-row items-center gap-8">
                 <div class="w-full lg:w-1/2 flex flex-col space-y-5 reveal-item is-visible">
                     <div class="flex flex-col space-y-1">
-                        <h1 class="text-4xl sm:text-5xl lg:text-5xl font-black tracking-tight leading-[1.15] text-damri-navy">
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15] text-damri-navy">
                             Perjalanan Nyaman,
                         </h1>
-                        <h1 class="text-4xl sm:text-5xl lg:text-5xl font-black tracking-tight leading-[1.15] text-amber-500">
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15] text-amber-500">
                             Untuk Mahasiswa Unsri
                         </h1>
                     </div>
 
-                    <p class="text-slate-600 text-mds sm:text-base leading-relaxed max-w-md">
+                    <p class="text-slate-600 text-mds sm:text-base leading-relaxed max-w-xl">
                         Layanan pemesanan tiket bus DAMRI khusus untuk mahasiswa Universitas Sriwijaya. Pesan tiket mudah, cepat, dan aman.
                     </p>
  
-                    <div class="pt-2 flex flex-col sm:flex-row flex-wrap gap-3 max-w-lg">
+                    <div class="pt-2 flex flex-col sm:flex-row flex-wrap gap-3 max-w-xl">
                         <div class="flex-1 min-w-[210px] flex items-center gap-3 p-3 rounded-2xl bg-white/90 backdrop-blur-sm border border-slate-100 shadow-sm">
                             <div class="w-9 h-9 rounded-full bg-damri-navy/10 text-damri-navy flex items-center justify-center shrink-0">
                                 <i class="fa-solid fa-shield-halved text-base"></i>
@@ -101,7 +101,7 @@
 
         <!-- Bagian Rute dan Map -->
         <section id="rute" class="py-16 bg-slate-50/70 border-y border-slate-100">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col">
+            <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col">
                 <div class="flex flex-col md:flex-row md:items-center justify-center mb-8 gap-4 reveal-item">
                     <div class="flex flex-col justify-center items-center text-center">
                         <h2 class="text-2xl font-bold text-damri-navy">Rute Damri Unsri</h2>
@@ -179,7 +179,7 @@
 
         <!-- Section Lokasi Kampus -->
         <section id="lokasi" class="bg-white py-16">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col">
+            <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col">
                 <div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-10 space-y-2 reveal-item">
                     <span class="px-3 py-1 bg-amber-100 text-amber-700 font-bold text-xs rounded-full inline-block">Lokasi</span>
                     <h2 class="text-2xl sm:text-3xl font-bold text-damri-navy">Titik Kampus UNSRI</h2>
@@ -200,7 +200,7 @@
                     </div>
 
                     <!-- Peta (embed Google Maps) -->
-                    <div class="w-full h-[400px] rounded-2xl overflow-hidden border border-slate-200 shadow-inner flex">
+                    <div class="w-full h-[420px] lg:h-[460px] rounded-2xl overflow-hidden border border-slate-200 shadow-inner flex">
                         <iframe id="mapFrame"
                             src="https://maps.google.com/maps?q=Universitas+Sriwijaya+Indralaya&output=embed"
                             class="w-full h-full border-0 flex-1"
@@ -215,7 +215,7 @@
 
         <!-- Section Jadwal -->
         <section id="jadwal" class="py-16 bg-slate-100">
-            <div class="max-w-xl mx-auto px-4 sm:px-6 flex flex-col">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col">
                 <div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-12 space-y-2 reveal-item">
                     <span class="px-3 py-1 bg-amber-100 text-amber-700 font-bold text-xs rounded-full inline-block">Jadwal</span>
                     <h2 class="text-2xl sm:text-3xl font-bold text-damri-navy">Operasional DAMRI UNSRI</h2>
@@ -366,9 +366,9 @@
 
         <!-- Section Informasi Keunggulan -->
         <section id="informasi" class="py-20 bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
                 <div class="flex flex-wrap gap-6">
-                    <div class="flex-1 min-w-[230px] p-6 rounded-2xl bg-slate-50/70 border border-slate-100 flex items-start gap-4 shadow-sm reveal-item">
+                    <div class="flex-1 min-w-[240px] p-6 rounded-2xl bg-slate-50/70 border border-slate-100 flex items-start gap-4 shadow-sm reveal-item">
                         <div class="w-12 h-12 rounded-xl bg-damri-navy/10 text-damri-navy flex items-center justify-center shrink-0 text-lg">
                             <i class="fa-solid fa-ticket"></i>
                         </div>
@@ -378,7 +378,7 @@
                         </div>
                     </div>
 
-                    <div class="flex-1 min-w-[230px] p-6 rounded-2xl bg-slate-50/70 border border-slate-100 flex items-start gap-4 shadow-sm reveal-item">
+                    <div class="flex-1 min-w-[240px] p-6 rounded-2xl bg-slate-50/70 border border-slate-100 flex items-start gap-4 shadow-sm reveal-item">
                         <div class="w-12 h-12 rounded-xl bg-damri-navy/10 text-damri-navy flex items-center justify-center shrink-0 text-lg">
                             <i class="fa-solid fa-clock"></i>
                         </div>
@@ -388,7 +388,7 @@
                         </div>
                     </div>
 
-                    <div class="flex-1 min-w-[230px] p-6 rounded-2xl bg-slate-50/70 border border-slate-100 flex items-start gap-4 shadow-sm reveal-item">
+                    <div class="flex-1 min-w-[240px] p-6 rounded-2xl bg-slate-50/70 border border-slate-100 flex items-start gap-4 shadow-sm reveal-item">
                         <div class="w-12 h-12 rounded-xl bg-damri-navy/10 text-damri-navy flex items-center justify-center shrink-0 text-lg">
                             <i class="fa-solid fa-wallet"></i>
                         </div>
@@ -398,7 +398,7 @@
                         </div>
                     </div>
 
-                    <div class="flex-1 min-w-[230px] p-6 rounded-2xl bg-slate-50/70 border border-slate-100 flex items-start gap-4 shadow-sm reveal-item">
+                    <div class="flex-1 min-w-[240px] p-6 rounded-2xl bg-slate-50/70 border border-slate-100 flex items-start gap-4 shadow-sm reveal-item">
                         <div class="w-12 h-12 rounded-xl bg-damri-navy/10 text-damri-navy flex items-center justify-center shrink-0 text-lg">
                             <i class="fa-solid fa-headset"></i>
                         </div>
@@ -413,7 +413,7 @@
 
         <!-- Section Interior Bus -->
         <section id="interior" class="py-20 bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col">
+            <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col">
                 <div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-12 space-y-2 reveal-item">
                     <span class="px-3 py-1 bg-amber-100 text-amber-700 font-bold text-xs rounded-full inline-block">Fasilitas Bus</span>
                     <h2 class="text-2xl sm:text-3xl font-bold text-damri-navy">Kenyamanan Interior Bus DAMRI</h2>
@@ -421,8 +421,8 @@
                 </div>
 
                 <div class="flex flex-col md:flex-row flex-wrap gap-6">
-                    <div class="group flex-1 min-w-[280px] relative bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col reveal-item">
-                        <div class="h-52 overflow-hidden relative flex">
+                    <div class="group flex-1 min-w-[300px] relative bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col reveal-item">
+                        <div class="h-56 lg:h-64 overflow-hidden relative flex">
                             <img src="../images/interior_damri.jpg" alt="Kursi & Suasana Cabin DAMRI" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 cursor-pointer"/>
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
                                 <span class="text-xs text-white font-medium flex items-center gap-1.5"><i class="fa-solid fa-expand"></i> Perbesar Gambar</span>
@@ -438,8 +438,8 @@
                         </div>
                     </div>
                   
-                    <div class="group flex-1 min-w-[280px] relative bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col reveal-item">
-                        <div class="h-52 overflow-hidden relative flex">
+                    <div class="group flex-1 min-w-[300px] relative bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col reveal-item">
+                        <div class="h-56 lg:h-64 overflow-hidden relative flex">
                             <img src="../images/interior2.jpg" 
                                  alt="Kapasitas & Kebersihan Bus" 
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 cursor-pointer">
@@ -457,8 +457,8 @@
                         </div>
                     </div>
                 
-                    <div class="group flex-1 min-w-[280px] relative bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col reveal-item">
-                        <div class="h-52 overflow-hidden relative flex">
+                    <div class="group flex-1 min-w-[300px] relative bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col reveal-item">
+                        <div class="h-56 lg:h-64 overflow-hidden relative flex">
                             <img src="../images/interior3.jpg" 
                                  alt="Fasilitas Keselamatan Interior Bus" 
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 cursor-pointer">
@@ -481,10 +481,10 @@
 
         <!-- Section Tentang Layanan -->
         <section id="tentang" class="py-20 bg-slate-50/60 border-t border-slate-100 overflow-hidden">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col lg:flex-row gap-10 items-center">
+            <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
+                <div class="flex flex-col lg:flex-row gap-10 lg:gap-14 items-center">
                     <div class="w-full lg:w-1/2 reveal-item">
-                        <div class="relative max-w-lg mx-auto lg:max-w-none flex">
+                        <div class="relative max-w-2xl mx-auto lg:max-w-none flex">
                             <div class="absolute -inset-2 bg-gradient-to-r from-damri-navy to-amber-500 rounded-3xl opacity-20 blur-xl"></div>
                             <img src="../images/damri.jpg" 
                                  alt="Armada Bus DAMRI Universitas Sriwijaya"
