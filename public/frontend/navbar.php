@@ -7,8 +7,8 @@ if (session_status() === PHP_SESSION_NONE) {
 $menu = [
     'Beranda'     => 'index.php#beranda',
     'Cari Tiket'  => 'cariTiket.php',
-    'Jadwal'      => 'index.php#jadwal',
     'Rute'        => 'index.php#rute',
+    'Jadwal'      => 'index.php#jadwal',
     'Informasi'   => 'index.php#informasi',
     'Kontak'      => 'index.php#kontak',
 ];

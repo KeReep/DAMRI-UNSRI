@@ -37,11 +37,10 @@
                     </div>
                     <div class="flex flex-row md:flex-col justify-between items-center md:items-end w-full md:w-auto border-t md:border-t-0 pt-4 md:pt-0 border-slate-100 gap-3">
                         <div class="flex flex-col md:items-end">
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-1">Tiket Aktif</span>
-                            <span class="text-xs text-slate-400">Tarif Mahasiswa</span>
+                            <span class="text-md text-slate-400 text-black font-[700]">Tarif</span>
                             <p class="font-bold text-amber-700 text-xl">${t.harga}</p>
                         </div>
-                        <button type="button" data-index="${index}" class="lihat-tiket-btn h-11 px-6 rounded-xl bg-navy text-white text-sm font-bold hover:bg-navy-dark transition-all shadow-sm flex items-center gap-2">
+                        <button type="button" data-index="${index}" class="lihat-tiket-btn h-11 px-6 rounded-xl bg-damri-navy text-white text-sm font-bold hover:bg-navy-dark transition-all shadow-sm flex items-center gap-2">
                             <i class="fa-solid fa-qrcode"></i> Lihat Tiket
                         </button>
                     </div>

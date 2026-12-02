@@ -102,6 +102,6 @@
 
     <?php include 'footer.php'; ?>
 
-    <script src="js/history.js"></script>
+    <script src="js/history.js?v = 1.2"></script>
 </body>
 </html>

@@ -80,7 +80,7 @@ function renderBuses() {
 
             <!-- Tengah 1: Status Bus -->
             <div class="flex flex-col min-w-[170px]">
-                <p class="font-bold text-slate-800">DAMRI Executive</p>
+                <p class="font-bold text-slate-800 ml-[40px]">DAMRI</p>
                 <p class="text-sm text-slate-500 font-medium flex items-center gap-1.5 mt-0.5">
                     <span class="h-1.5 w-1.5 rounded-full ${b.color}"></span>${b.status}
                 </p>

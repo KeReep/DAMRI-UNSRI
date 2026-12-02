@@ -56,7 +56,7 @@ $(document).ready(function () {
         $('#infoPanel').html(`
             <!-- Kepala tiket: rute -->
             <header class="shrink-0 bg-gradient-to-br from-damri-navy via-damri-blue to-damri-navyLight text-white px-6 pt-5 pb-6 relative overflow-hidden">
-                <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+                <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-red blur-2xl pointer-events-none"></div>
 
                 <div class="relative flex items-center justify-between gap-3">
                     <a href="cariTiket.php" class="inline-flex items-center gap-2 text-xs font-semibold text-blue-100 hover:text-white transition-colors">
@@ -111,7 +111,7 @@ $(document).ready(function () {
                             <i class="fa-solid fa-bus-simple"></i>
                         </span>
                         <div class="flex flex-col min-w-0">
-                            <p class="font-bold text-slate-900 leading-tight whitespace-nowrap">DAMRI Executive</p>
+                            <p class="font-bold text-slate-900 leading-tight whitespace-nowrap">DAMRI</p>
                             <p class="text-xs text-slate-500 whitespace-nowrap">Bus kampus</p>
                         </div>
                     </div>
@@ -146,8 +146,8 @@ $(document).ready(function () {
     renderInfo();
 
     // ---------- 3. Peta ----------
-    const koordinatBukit = L.latLng(-2.9761, 104.7455);
-    const koordinatIndralaya = L.latLng(-3.2185, 104.6502);
+    const koordinatBukit = L.latLng(-2.9862900391795524, 104.73358453588199);
+    const koordinatIndralaya = L.latLng(-3.219026701484382, 104.64995106202615);
 
     function koordinatHalte(nama) {
         const t = (nama || '').toLowerCase();
