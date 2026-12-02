@@ -72,12 +72,12 @@
  
                     <div class="pt-2 flex flex-col sm:flex-row flex-wrap gap-3 max-w-xl">
                         <div class="flex-1 min-w-[210px] flex items-center gap-3 p-3 rounded-2xl bg-white/90 backdrop-blur-sm border border-slate-100 shadow-sm">
-                            <div class="w-9 h-9 rounded-full bg-damri-navy/10 text-damri-navy flex items-center justify-center shrink-0">
-                                <i class="fa-solid fa-shield-halved text-base"></i>
+                            <div class="w-[55px] h-[55px] rounded-full bg-damri-navy/10 text-damri-navy flex items-center justify-center shrink-0">
+                                <img src="https://iconlogovector.com/uploads/images/2024/02/lg-65dbaf7833649-Universitas-Sriwijaya.webp" alt="" class="">
                             </div>
                             <div class="flex flex-col">
-                                <h4 class="font-bold text-xs text-slate-800">Aman & Terpercaya</h4>
-                                <p class="text-[11px] text-slate-500">Layanan resmi DAMRI</p>
+                                <h4 class="font-bold text-xs text-slate-800">RUMAH KITA</h4>
+                                <p class="text-[11px] text-slate-500">Universitas Sriwijaya</p>
                             </div>
                         </div>
 
@@ -89,7 +89,7 @@
                                 </span>
                                 <span class="flex flex-col text-left">
                                     <span>Pesan Tiket Sekarang</span>
-                                    <span class="text-[10px] font-medium text-damri-navy/80">Pilih jadwal & kursi</span>
+                                    <span class="text-[10px] font-medium text-damri-navy/80">Pilih jam keberangkatan mu</span>
                                 </span>
                             </span>
                             <i class="fa-solid fa-arrow-right text-xs transition-transform duration-200 group-hover:translate-x-1"></i>
@@ -208,6 +208,32 @@
                             allowfullscreen></iframe>
                     </div>
 
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Gabut / Mini Break -->
+        <section class="py-10 bg-slate-50/80 border-t border-slate-100">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-10">
+                <div class="reveal-item rounded-2xl bg-white border border-slate-200/90 shadow-sm px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+                    <div class="flex flex-col space-y-1">
+                        <span class="inline-flex items-center justify-center sm:justify-start gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-500">
+                            <i class="fa-solid fa-sparkles"></i> Haii!
+                        </span>
+                        <h3 class="text-sm sm:text-base font-extrabold text-damri-navy">
+                            Bosen yaa nungguin bisnya dateng?
+                        </h3>
+                        <p class="text-xs text-slate-500">
+                            coba deh klik tombol di samping, siapa tau bisa membantu hihi
+                        </p>
+                    </div>
+
+                    <a href="easterEgg.php"
+                       class="group inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-damri-navy hover:bg-amber-500 text-white hover:text-damri-navy font-bold text-xs shadow-sm transition-all duration-200 shrink-0">
+                        <i class="fa-solid fa-earth-americas text-amber-400 group-hover:text-damri-navy transition-colors"></i>
+                        <span>pencet aku</span>
+                        <i class="fa-solid fa-arrow-right text-[11px] transition-transform duration-200 group-hover:translate-x-1"></i>
+                    </a>
                 </div>
             </div>
         </section>
