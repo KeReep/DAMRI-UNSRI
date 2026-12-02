@@ -59,60 +59,61 @@ function renderBuses() {
         const persentaseKursi = Math.max(0, Math.min(100, (b.sisa / 40) * 100));
 
         return `
-        <article class="bus-card p-4 sm:p-6 hover:bg-slate-50 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+<article class="bus-card p-4 sm:p-6 hover:bg-slate-50 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 lg:gap-4">
 
-            <!-- Kiri: Jam & Rute -->
-            <div class="flex items-center gap-4">
-                <div class="flex flex-col min-w-[64px]">
-                    <p class="text-xl font-bold text-slate-900">${b.jam}</p>
-                    <p class="text-xs font-semibold text-slate-500">${singkatan[b.asal] || b.asal}</p>
-                </div>
-                <div class="flex flex-col items-center px-2">
-                    <p class="text-xs font-bold text-amber-700">${b.durasi} menit</p>
-                    <div class="my-1.5 h-px bg-slate-300 w-28 sm:w-36 relative"></div>
-                    <p class="text-xs text-slate-400">${b.via}</p>
-                </div>
-                <div class="flex flex-col text-right lg:text-left min-w-[64px]">
-                    <p class="text-xl font-bold text-slate-900">${b.tiba}</p>
-                    <p class="text-xs font-semibold text-slate-500">${singkatan[b.tujuan] || b.tujuan}</p>
-                </div>
-            </div>
+    <!-- Atas (mobile): DAMRI + status -->
+    <div class="flex items-center justify-between gap-2 lg:flex-col lg:items-start lg:justify-center lg:min-w-[170px] lg:order-2">
+        <p class="font-bold text-slate-800 lg:ml-[40px]">DAMRI</p>
+        <p class="text-xs sm:text-sm text-slate-500 font-medium flex items-center gap-1.5">
+            <span class="h-1.5 w-1.5 shrink-0 rounded-full ${b.color}"></span>${b.status}
+        </p>
+    </div>
 
-            <!-- Tengah 1: Status Bus -->
-            <div class="flex flex-col min-w-[170px]">
-                <p class="font-bold text-slate-800 ml-[40px]">DAMRI</p>
-                <p class="text-sm text-slate-500 font-medium flex items-center gap-1.5 mt-0.5">
-                    <span class="h-1.5 w-1.5 rounded-full ${b.color}"></span>${b.status}
-                </p>
-            </div>
+    <!-- Jam & Rute -->
+    <div class="flex items-center gap-2 sm:gap-4 w-full lg:w-auto lg:order-1">
+        <div class="flex flex-col shrink-0 min-w-[52px] sm:min-w-[64px]">
+            <p class="text-lg sm:text-xl font-bold text-slate-900">${b.jam}</p>
+            <p class="text-xs font-semibold text-slate-500">${singkatan[b.asal] || b.asal}</p>
+        </div>
+        <div class="flex flex-col items-center flex-1 min-w-0 px-1 sm:px-2">
+            <p class="text-xs font-bold text-amber-700">${b.durasi} menit</p>
+            <div class="my-1.5 h-px bg-slate-300 w-full lg:w-36"></div>
+            <p class="text-[11px] sm:text-xs text-slate-400 truncate max-w-full">${b.via}</p>
+        </div>
+        <div class="flex flex-col shrink-0 text-right lg:text-left min-w-[52px] sm:min-w-[64px]">
+            <p class="text-lg sm:text-xl font-bold text-slate-900">${b.tiba}</p>
+            <p class="text-xs font-semibold text-slate-500">${singkatan[b.tujuan] || b.tujuan}</p>
+        </div>
+    </div>
 
-            <!-- Tengah 2: Kursi -->
-            <div class="flex flex-col min-w-[140px]">
-                <p class="text-sm font-bold ${isFull ? 'text-red-700' : 'text-emerald-700'}">
-                    ${isFull ? 'Penuh' : 'Sisa ' + b.sisa + ' kursi'}
-                </p>
-                <div class="mt-1.5 h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
-                    <div class="h-full ${isFull ? 'bg-red-500' : 'bg-emerald-500'}" style="width: ${persentaseKursi}%"></div>
-                </div>
-            </div>
+    <!-- Kursi -->
+    <div class="flex flex-col w-full lg:w-[140px] lg:min-w-[140px] lg:order-3">
+        <p class="text-sm font-bold ${isFull ? 'text-red-700' : 'text-emerald-700'}">
+            ${isFull ? 'Penuh' : 'Sisa ' + b.sisa + ' kursi'}
+        </p>
+        <div class="mt-1.5 h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${isFull ? 'bg-red-500' : 'bg-emerald-500'}" style="width: ${persentaseKursi}%"></div>
+        </div>
+    </div>
 
-            <!-- Kanan: Harga & Tombol -->
-            <div class="flex flex-row lg:flex-col justify-between items-center lg:items-end border-t lg:border-t-0 pt-3 lg:pt-0 border-slate-100 gap-2">
-                <p class="text-lg font-bold text-amber-700">${b.harga}</p>
-                <div class="flex items-center gap-2">
-                    <a href="detailTiket.php?id=${b.id}&asal=${encodeURIComponent(b.asal)}&tujuan=${encodeURIComponent(b.tujuan)}&jam=${b.jam}"
-                        class="h-10 px-3 rounded-md text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-100 flex items-center justify-center gap-1.5 transition-colors">
-                        <i class="fa-solid fa-map-location-dot text-blue-600 text-xs"></i> Detail
-                    </a>
-                    <button type="button" ${isFull ? 'disabled' : ''}
-                        data-bus-id="${b.id}"
-                        class="pesan-btn h-10 w-[140px] px-4 rounded-md text-sm font-bold shadow-sm transition-all ${isFull ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-damri-navyLight text-white hover:bg-damri-navy'}">
-                        ${isFull ? 'Penuh' : 'Pesan tiket'}
-                    </button>
-                </div>
-            </div>
+    <!-- Harga & Tombol -->
+    <div class="flex flex-col sm:flex-row lg:flex-col sm:items-center lg:items-end sm:justify-between gap-3 lg:gap-2 w-full lg:w-auto border-t lg:border-t-0 border-slate-100 pt-3 lg:pt-0 lg:order-4">
+        <p class="text-lg font-bold text-amber-700">${b.harga}</p>
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+            <a href="detailTiket.php?id=${b.id}&asal=${encodeURIComponent(b.asal)}&tujuan=${encodeURIComponent(b.tujuan)}&jam=${b.jam}"
+                class="h-11 sm:h-10 flex-1 sm:flex-none px-3 rounded-md text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-100 flex items-center justify-center gap-1.5 transition-colors">
+                <i class="fa-solid fa-map-location-dot text-blue-600 text-xs"></i> Detail
+            </a>
+            <button type="button" ${isFull ? 'disabled' : ''}
+                data-bus-id="${b.id}"
+                class="pesan-btn h-11 sm:h-10 flex-1 sm:flex-none sm:w-[140px] px-4 rounded-md text-sm font-bold shadow-sm transition-all ${isFull ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-damri-navyLight text-white hover:bg-damri-navy'}">
+                ${isFull ? 'Penuh' : 'Pesan tiket'}
+            </button>
+        </div>
+    </div>
 
-        </article>`;
+</article>`;
+
     }).join(''));
 }
 
