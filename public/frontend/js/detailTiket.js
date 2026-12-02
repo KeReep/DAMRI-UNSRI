@@ -95,12 +95,12 @@ $(document).ready(function () {
         const akurasi = Number.isFinite(akurasiMeter) && akurasiMeter > 0 ? akurasiMeter : 20;
         const posisiGPS = [lat, lng];
         const popupHtml = `
-            <b>Posisi Bus (GPS Perangkat)</b><br>
+            <b>Bus DAMRI UNSRI</b><br>
             Lat: ${lat.toFixed(6)}, Lng: ${lng.toFixed(6)}<br>
             <small>Akurasi: ±${Math.round(akurasi)} m</small>
         `;
 
-        // Pindahkan atau buat ikon bus tepat pada latitude & longitude dari watchPosition
+        // Pindahkan atau buat ikon bus di posisi terbaru dari supir
         if (busMarker) {
             busMarker.setLatLng(posisiGPS).setPopupContent(popupHtml);
         } else {
@@ -128,49 +128,54 @@ $(document).ready(function () {
             firstReload = false;
         }
 
-        setBusStatus('GPS Web Aktif', 'bg-emerald-500');
+        setBusStatus('Bus Aktif (Live)', 'bg-emerald-500');
     }
 
-    // 4. Pantau latitude & longitude langsung dari geolocation.watchPosition
-    function mulaiPantauLokasiWeb() {
-        if (!('geolocation' in navigator)) {
-            setBusStatus('Browser Tidak Mendukung GPS', 'bg-red-500');
-            return;
-        }
+    // 4. Ambil posisi bus dari Firebase (ditulis oleh dashboard supir)
+    const FIREBASE_URL = 'https://bis-tracking-default-rtdb.asia-southeast1.firebasedatabase.app/lokasi.json';
+    const POLL_MS = 3000;
+    const BATAS_USANG_MS = 30000; // lebih dari ini tanpa update = sinyal terputus
 
-        setBusStatus('Meminta Izin Lokasi...', 'bg-amber-500');
+    function hapusMarkerBus() {
+        if (busMarker) { map.removeLayer(busMarker); busMarker = null; }
+        if (accuracyCircle) { map.removeLayer(accuracyCircle); accuracyCircle = null; }
+        firstReload = true;
+    }
 
-        navigator.geolocation.watchPosition(
-            function (position) {
-                const lat = Number(position.coords.latitude);
-                const lng = Number(position.coords.longitude);
-                const akurasi = Number(position.coords.accuracy);
+    async function ambilLokasiBus() {
+        try {
+            const res = await fetch(FIREBASE_URL, { cache: 'no-store' });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
 
-                if (Number.isFinite(lat) && Number.isFinite(lng)) {
-                    perbaruiIconBusDariGPS(lat, lng, akurasi);
-                } else {
-                    setBusStatus('Koordinat Tidak Valid', 'bg-amber-500');
-                }
-            },
-            function (error) {
-                console.error('Error Geolocation:', error);
-                if (error.code === error.PERMISSION_DENIED) {
-                    setBusStatus('Izin Lokasi Ditolak', 'bg-red-500');
-                } else if (error.code === error.POSITION_UNAVAILABLE) {
-                    setBusStatus('Sinyal GPS Tidak Tersedia', 'bg-amber-500');
-                } else if (error.code === error.TIMEOUT) {
-                    setBusStatus('Waktu Ambil Lokasi Habis', 'bg-amber-500');
-                } else {
-                    setBusStatus('Gagal Mengambil Lokasi', 'bg-red-500');
-                }
-            },
-            {
-                enableHighAccuracy: true,
-                maximumAge: 2000,
-                timeout: 10000
+            // Belum ada data, atau supir menonaktifkan tracker
+            if (!data || data.aktif === false) {
+                hapusMarkerBus();
+                setBusStatus('Bus Belum Berangkat', 'bg-slate-400');
+                return;
             }
-        );
+
+            const lat = Number(data.latitude);
+            const lng = Number(data.longitude);
+            if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+                setBusStatus('Koordinat Tidak Valid', 'bg-amber-500');
+                return;
+            }
+
+            perbaruiIconBusDariGPS(lat, lng, Number(data.akurasi));
+
+            // Posisi sudah lama tidak diperbarui supir
+            const umur = data.waktu ? Date.now() - new Date(data.waktu).getTime() : 0;
+            if (umur > BATAS_USANG_MS) {
+                setBusStatus('Sinyal Bus Terputus', 'bg-amber-500');
+            }
+        } catch (error) {
+            console.error('Gagal mengambil lokasi bus:', error);
+            setBusStatus('Gagal Terhubung ke Server', 'bg-red-500');
+        }
     }
 
-    mulaiPantauLokasiWeb();
+    setBusStatus('Menghubungkan ke Bus...', 'bg-slate-400');
+    ambilLokasiBus();
+    setInterval(ambilLokasiBus, POLL_MS);
 });

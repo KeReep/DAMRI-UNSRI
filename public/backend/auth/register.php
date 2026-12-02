@@ -8,7 +8,8 @@ if (isset($_POST['submit'])) {
     $username = trim($_POST['username']);
     $email = trim($_POST['email']);
     $password = $_POST['password'];
-    $role = $_POST['role'];
+    // Pendaftaran publik hanya untuk mahasiswa. Akun supir didaftarkan manual di database.
+    $role = 'mahasiswa';
 
 
     if (empty($username) || empty($email) || empty($password) || empty($role)) {
@@ -32,7 +33,7 @@ if (isset($_POST['submit'])) {
         ]);
 
         
-        echo "<script>alert('Registrasi berhasil! Silakan login.'); window.location.href='../../frontend/login.php';</script>";
+        echo "<script>alert('Registrasi berhasil! Silakan login.'); window.location.href='../../frontend/loginPage.php';</script>";
 
     } catch (PDOException $e) {
       
@@ -44,7 +45,7 @@ if (isset($_POST['submit'])) {
     }
 } else {
     
-    header("Location: ../../frontend/login.php");
+    header("Location: ../../frontend/loginPage.php");
     exit;
 }
 ?>
