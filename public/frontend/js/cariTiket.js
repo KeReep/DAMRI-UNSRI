@@ -6,20 +6,20 @@ const singkatan = {
 };
 
 const defaultBuses = [
-    { id: 1, asal: BKT, tujuan: IDL, jam: '06:00', tiba: '06:45', sisa: 0,  durasi: 45, via: 'Via Tol Palindra', harga: 'Rp 15.000', status: 'Dalam perjalanan', color: 'bg-emerald-500' },
-    { id: 2, asal: BKT, tujuan: IDL, jam: '07:00', tiba: '07:45', sisa: 8,  durasi: 45, via: 'Via Tol Palindra', harga: 'Rp 15.000', status: 'Dalam perjalanan', color: 'bg-emerald-500' },
-    { id: 3, asal: BKT, tujuan: IDL, jam: '08:00', tiba: '08:45', sisa: 15, durasi: 45, via: 'Via Tol Palindra', harga: 'Rp 15.000', status: 'Menunggu keberangkatan', color: 'bg-slate-400' },
-    { id: 4, asal: BKT, tujuan: IDL, jam: '10:00', tiba: '10:45', sisa: 40, durasi: 45, via: 'Via Tol Palindra', harga: 'Rp 15.000', status: 'Menunggu keberangkatan', color: 'bg-slate-400' },
-    { id: 5, asal: IDL, tujuan: BKT, jam: '06:30', tiba: '07:15', sisa: 0,  durasi: 45, via: 'Via Tol Palindra', harga: 'Rp 15.000', status: 'Dalam perjalanan', color: 'bg-emerald-500' },
-    { id: 6, asal: IDL, tujuan: BKT, jam: '07:30', tiba: '08:15', sisa: 12, durasi: 45, via: 'Via Tol Palindra', harga: 'Rp 15.000', status: 'Menunggu keberangkatan', color: 'bg-slate-400' },
-    { id: 7, asal: IDL, tujuan: BKT, jam: '13:30', tiba: '14:15', sisa: 33, durasi: 45, via: 'Via Tol Palindra', harga: 'Rp 15.000', status: 'Menunggu keberangkatan', color: 'bg-slate-400' },
-    { id: 8, asal: BKT, tujuan: IDL, jam: '11:00', tiba: '11:45', sisa: 0,  durasi: 45, via: 'Via Tol Palindra', harga: 'Rp 15.000', status: 'Dalam perjalanan', color: 'bg-emerald-500' },
-    { id: 9, asal: BKT, tujuan: IDL, jam: '12:00', tiba: '12:45', sisa: 8,  durasi: 45, via: 'Via Tol Palindra', harga: 'Rp 15.000', status: 'Dalam perjalanan', color: 'bg-emerald-500' },
-    { id: 10, asal: BKT, tujuan: IDL, jam: '12:10', tiba: '12:55', sisa: 15, durasi: 45, via: 'Via Tol Palindra', harga: 'Rp 15.000', status: 'Menunggu keberangkatan', color: 'bg-slate-400' },
-    { id: 11, asal: BKT, tujuan: IDL, jam: '14:10', tiba: '14:55', sisa: 40, durasi: 45, via: 'Via Tol Palindra', harga: 'Rp 15.000', status: 'Menunggu keberangkatan', color: 'bg-slate-400' },
-    { id: 12, asal: IDL, tujuan: BKT, jam: '08:00', tiba: '08:45', sisa: 0,  durasi: 45, via: 'Via Tol Palindra', harga: 'Rp 15.000', status: 'Dalam perjalanan', color: 'bg-emerald-500' },
-    { id: 13, asal: IDL, tujuan: BKT, jam: '09:30', tiba: '10:15', sisa: 12, durasi: 45, via: 'Via Tol Palindra', harga: 'Rp 15.000', status: 'Menunggu keberangkatan', color: 'bg-slate-400' },
-    { id: 14, asal: IDL, tujuan: BKT, jam: '15:00', tiba: '15:45', sisa: 33, durasi: 45, via: 'Via Tol Palindra', harga: 'Rp 15.000', status: 'Menunggu keberangkatan', color: 'bg-slate-400' }
+    { id: 1, asal: BKT, tujuan: IDL, jam: '06:00', tiba: '06:45', sisa: 0,  durasi: 45, via: 'Via Tol Palindra', plat: 'BG 6371 CR', harga: 'Rp 15.000', status: 'Dalam perjalanan', color: 'bg-emerald-500' },
+    { id: 2, asal: BKT, tujuan: IDL, jam: '07:00', tiba: '07:45', sisa: 8,  durasi: 45, via: 'Via Tol Palindra', plat: 'BG 2619 GB', harga: 'Rp 15.000', status: 'Dalam perjalanan', color: 'bg-emerald-500' },
+    { id: 3, asal: BKT, tujuan: IDL, jam: '08:00', tiba: '08:45', sisa: 15, durasi: 45, via: 'Via Tol Palindra', plat: 'BG 2772 HC', harga: 'Rp 15.000', status: 'Menunggu keberangkatan', color: 'bg-slate-400' },
+    { id: 4, asal: BKT, tujuan: IDL, jam: '10:00', tiba: '10:45', sisa: 40, durasi: 45, via: 'Via Tol Palindra', plat: 'BG 9712 HU', harga: 'Rp 15.000', status: 'Menunggu keberangkatan', color: 'bg-slate-400' },
+    { id: 5, asal: IDL, tujuan: BKT, jam: '06:30', tiba: '07:15', sisa: 0,  durasi: 45, via: 'Via Tol Palindra', plat: 'BG 1714 BR', harga: 'Rp 15.000', status: 'Dalam perjalanan', color: 'bg-emerald-500' },
+    { id: 6, asal: IDL, tujuan: BKT, jam: '07:30', tiba: '08:15', sisa: 12, durasi: 45, via: 'Via Tol Palindra', plat: 'BG 3573 RD', harga: 'Rp 15.000', status: 'Menunggu keberangkatan', color: 'bg-slate-400' },
+    { id: 7, asal: IDL, tujuan: BKT, jam: '13:30', tiba: '14:15', sisa: 33, durasi: 45, via: 'Via Tol Palindra', plat: 'BG 5932 SS', harga: 'Rp 15.000', status: 'Menunggu keberangkatan', color: 'bg-slate-400' },
+    { id: 8, asal: BKT, tujuan: IDL, jam: '11:00', tiba: '11:45', sisa: 0,  durasi: 45, via: 'Via Tol Palindra', plat: 'BG 4629 WC', harga: 'Rp 15.000', status: 'Dalam perjalanan', color: 'bg-emerald-500' },
+    { id: 9, asal: BKT, tujuan: IDL, jam: '12:00', tiba: '12:45', sisa: 8,  durasi: 45, via: 'Via Tol Palindra', plat: 'BG 1489 NY', harga: 'Rp 15.000', status: 'Dalam perjalanan', color: 'bg-emerald-500' },
+    { id: 10, asal: BKT, tujuan: IDL, jam: '12:10', tiba: '12:55', sisa: 15, durasi: 45, via: 'Via Tol Palindra', plat: 'BG 6886 JH', harga: 'Rp 15.000', status: 'Menunggu keberangkatan', color: 'bg-slate-400' },
+    { id: 11, asal: BKT, tujuan: IDL, jam: '14:10', tiba: '14:55', sisa: 40, durasi: 45, via: 'Via Tol Palindra', plat: 'BG 3425 QP', harga: 'Rp 15.000', status: 'Menunggu keberangkatan', color: 'bg-slate-400' },
+    { id: 12, asal: IDL, tujuan: BKT, jam: '08:00', tiba: '08:45', sisa: 0,  durasi: 45, via: 'Via Tol Palindra', plat: 'BG 6852 DQ', harga: 'Rp 15.000', status: 'Dalam perjalanan', color: 'bg-emerald-500' },
+    { id: 13, asal: IDL, tujuan: BKT, jam: '09:30', tiba: '10:15', sisa: 12, durasi: 45, via: 'Via Tol Palindra', plat: 'BG 7363 PN', harga: 'Rp 15.000', status: 'Menunggu keberangkatan', color: 'bg-slate-400' },
+    { id: 14, asal: IDL, tujuan: BKT, jam: '15:00', tiba: '15:45', sisa: 33, durasi: 45, via: 'Via Tol Palindra', plat: 'BG 1296 KW', harga: 'Rp 15.000', status: 'Menunggu keberangkatan', color: 'bg-slate-400' }
 ];
 
 let selectedBus = null;
@@ -100,7 +100,7 @@ function renderBuses() {
             <div class="flex flex-row lg:flex-col justify-between items-center lg:items-end border-t lg:border-t-0 pt-3 lg:pt-0 border-slate-100 gap-2">
                 <p class="text-lg font-bold text-amber-700">${b.harga}</p>
                 <div class="flex items-center gap-2">
-                    <a href="detailTiket.php?asal=${encodeURIComponent(b.asal)}&tujuan=${encodeURIComponent(b.tujuan)}&jam=${b.jam}"
+                    <a href="detailTiket.php?id=${b.id}&asal=${encodeURIComponent(b.asal)}&tujuan=${encodeURIComponent(b.tujuan)}&jam=${b.jam}"
                         class="h-10 px-3 rounded-md text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-100 flex items-center justify-center gap-1.5 transition-colors">
                         <i class="fa-solid fa-map-location-dot text-blue-600 text-xs"></i> Detail
                     </a>
@@ -199,3 +199,15 @@ $('#closeTicketModalBtn, #finishTicketBtn').on('click', () => {
 
 // Jalankan saat pertama buka
 renderBuses();
+
+// Dari halaman detail: ?pesan=<id> langsung membuka pembayaran untuk bus itu
+(function () {
+    const idPesan = new URLSearchParams(window.location.search).get('pesan');
+    if (!idPesan) return;
+    const bus = getBusesData().find((b) => b.id == idPesan);
+    if (bus && bus.sisa > 0) {
+        selectedBus = bus;
+        $('#paymentPrice').text(bus.harga);
+        $('#paymentModal').css('display', 'flex');
+    }
+})();
