@@ -46,7 +46,6 @@ $linkClass = 'nav-link relative text-slate-600 text-sm hover:text-amber-500 tran
                     
                     <div class="absolute right-0 top-full pt-2 w-48 hidden group-hover:block z-50">
                         <div class="bg-white shadow-lg border border-slate-100 rounded-xl p-2 space-y-1">
-                            <a href="dashboard.php" class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-amber-500 rounded-lg transition-colors">Dashboard</a>
                             <a href="../backend/auth/logout.php" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50 rounded-lg transition-colors">Logout</a>
                         </div>
                     </div>
