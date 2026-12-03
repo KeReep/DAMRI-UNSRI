@@ -19,7 +19,7 @@ $linkClass = 'nav-link relative text-slate-600 text-sm hover:text-amber-500 tran
               hover:after:w-full focus:text-amber-500 focus:after:w-full';
 ?>
 
-<header class="sticky top-0 z-50 bg-white shadow-sm border-b border-slate-100">
+<header class="sticky top-0 z-[999] bg-white shadow-sm border-b border-slate-100">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between">
             
         <a href="index.php" class="flex items-center gap-2 shrink-0">

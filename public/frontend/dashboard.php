@@ -83,8 +83,6 @@
     </style>
 </head>
 <body class="mode-solid font-sans antialiased min-h-screen p-3 sm:p-5 lg:p-6">
-    <?php include 'navbarDashboard.php';?>
-
         <main class="flex-grow flex flex-col gap-6">
 
             <header class="app-card p-4 sm:p-5 rounded-[2rem] flex flex-col sm:flex-row items-center justify-between gap-4">

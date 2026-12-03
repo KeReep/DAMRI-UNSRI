@@ -62,7 +62,7 @@ function renderBuses() {
 <article class="bus-card p-4 sm:p-6 hover:bg-slate-50 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 lg:gap-4">
 
     <!-- Atas (mobile): DAMRI + status -->
-    <div class="flex items-center justify-between gap-2 lg:flex-col lg:items-start lg:justify-center lg:min-w-[170px] lg:order-2">
+    <div class="flex items-center justify-between gap-2 lg:flex-col lg:items-start lg:justify-center lg:w-[205px] lg:order-2">
         <p class="font-bold text-slate-800 lg:ml-[40px]">DAMRI</p>
         <p class="text-xs sm:text-sm text-slate-500 font-medium flex items-center gap-1.5">
             <span class="h-1.5 w-1.5 shrink-0 rounded-full ${b.color}"></span>${b.status}
