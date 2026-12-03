@@ -32,8 +32,6 @@ $(document).ready(function () {
     const jamBerangkat = bus ? bus.jam : (jamParam || '');
 
     // ---------- 2. Kartu tiket ----------
-    const isDesktop = () => window.matchMedia('(min-width: 1024px)').matches;
-
     function renderInfo() {
         if (!bus) {
             $('#infoPanel').html(`
@@ -62,9 +60,10 @@ $(document).ready(function () {
                     <a href="cariTiket.php" class="inline-flex items-center gap-2 text-xs font-semibold text-blue-100 hover:text-white transition-colors">
                         <i class="fa-solid fa-arrow-left"></i> Jadwal
                     </a>
-                    <span class="inline-flex items-center gap-2 rounded-full bg-white/15 border border-white/20 px-3 py-1 text-[11px] font-semibold">
-                        <span class="h-2 w-2 rounded-full ${bus.color}"></span>${bus.status}
-                    </span>
+                    <div class="flex items-center justify-center gap-[10px] rounded-full bg-white/15 border border-white/20 pl-4 pr-2 py-1 text-[11px] font-semibold shrink-0">
+                        <h1 class = "lg:text-[12px]">Universitas Sriwijaya</h1>
+                        <img src="https://iconlogovector.com/uploads/images/2024/02/lg-65dbaf7833649-Universitas-Sriwijaya.webp" alt="" class="h-[28px] w-[28px] lg:h-[40px] lg:w-[40px] object-contain shrink-0">
+                    </div>
                 </div>
 
                 <h1 class="relative mt-4 text-2xl font-black tracking-tight leading-tight">
@@ -74,28 +73,28 @@ $(document).ready(function () {
                 </h1>
 
                 <!-- Garis waktu -->
-                <ol class="relative mt-5 grid grid-cols-[14px_1fr] gap-x-4">
-                    <li class="contents">
-                        <div class="flex flex-col items-center">
+                <ol class="relative mt-5 flex flex-col">
+                    <li class="flex gap-4">
+                        <div class="flex flex-col items-center w-3.5 shrink-0">
                             <span class="mt-1.5 h-3.5 w-3.5 shrink-0 rounded-full bg-amber-400 ring-4 ring-amber-400/25"></span>
                             <span class="flex-1 border-l-2 border-dashed border-white/35"></span>
                         </div>
-                        <div class="pb-2">
+                        <div class="pb-2 min-w-0">
                             <p class="text-3xl font-black tracking-tight leading-none">${bus.jam}</p>
                             <p class="mt-1.5 text-sm font-semibold text-blue-50">${bus.asal}</p>
                         </div>
                     </li>
-                    <li class="contents">
-                        <div class="flex justify-center"><span class="h-full border-l-2 border-dashed border-white/35"></span></div>
+                    <li class="flex gap-4">
+                        <div class="flex justify-center w-3.5 shrink-0"><span class="border-l-2 border-dashed border-white/35"></span></div>
                         <p class="py-3 text-[11px] font-bold text-amber-300 flex items-center gap-2">
-                            <i class="fa-solid fa-bus-simple"></i> ${bus.durasi} menit <span class="text-white/40">•</span> <span class="font-medium text-blue-100">${bus.via}</span>
+                            <i class="fa-solid fa-bus-simple"></i> ${bus.durasi} menit <span class="text-white/40">•</span>
                         </p>
                     </li>
-                    <li class="contents">
-                        <div class="flex flex-col items-center">
+                    <li class="flex gap-4">
+                        <div class="flex flex-col items-center w-3.5 shrink-0">
                             <span class="mt-1 h-3.5 w-3.5 shrink-0 rounded-sm bg-white ring-4 ring-white/25"></span>
                         </div>
-                        <div>
+                        <div class="min-w-0">
                             <p class="text-3xl font-black tracking-tight leading-none">${bus.tiba}</p>
                             <p class="mt-1.5 text-sm font-semibold text-blue-50">${bus.tujuan}</p>
                         </div>
@@ -177,17 +176,12 @@ $(document).ready(function () {
     L.marker(titikTujuan, { icon: haltePin('#1E3A8A', '#FBBF24', 'fa-flag-checkered') })
         .addTo(map).bindPopup(`<b>Tujuan</b><br>${tujuanNama}`);
 
-    // Sisakan ruang di kiri untuk kartu tiket (desktop)
-    map.fitBounds(L.latLngBounds([titikAsal, titikTujuan]), isDesktop()
-        ? { paddingTopLeft: [460, 80], paddingBottomRight: [80, 80] }
-        : { padding: [50, 50] });
+    map.fitBounds(L.latLngBounds([titikAsal, titikTujuan]), { padding: [50, 50] });
 
-    // Pusatkan titik di area peta yang tidak tertutup kartu
+    // Pusatkan peta pada titik
     function fokusKe(latlng, zoom, animasi) {
-        const geser = isDesktop() ? 210 : 0;
-        const pusat = map.unproject(map.project(latlng, zoom).subtract([geser, 0]), zoom);
-        if (animasi) map.flyTo(pusat, zoom, { duration: 1.2 });
-        else map.setView(pusat, zoom);
+        if (animasi) map.flyTo(latlng, zoom, { duration: 1.2 });
+        else map.setView(latlng, zoom);
     }
 
     // Garis rute jalan

@@ -112,7 +112,7 @@
                 <div class="flex flex-col md:flex-row gap-6">
                     <div class="flex-1 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-4 reveal-item">
                         <div class="flex items-center justify-between">
-                            <span class="px-3 py-1 bg-blue-50 text-damri-navy font-bold text-[11px] rounded-full">Rute tol Palindra</span>
+                            <span class="px-3 py-1 bg-blue-50 text-damri-navy font-bold text-[11px] rounded-full">Universitas Sriwijaya</span>
                             <span class="text-amber-500 font-extrabold text-md">Rp 15.000</span>
                         </div>
                         <div class="flex items-center gap-3">
@@ -144,7 +144,7 @@
 
                     <div class="flex-1 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-4 reveal-item">
                         <div class="flex items-center justify-between">
-                            <span class="px-3 py-1 bg-amber-50 text-amber-600 font-bold text-[11px] rounded-full">Rute tol Palindra</span>
+                            <span class="px-3 py-1 bg-amber-50 text-amber-600 font-bold text-[11px] rounded-full">Universitas Sriwijaya</span>
                             <span class="text-amber-500 font-extrabold text-md">Rp 15.000</span>
                         </div>
                         <div class="flex items-center gap-3">
@@ -264,7 +264,7 @@
                         <div class="dot absolute -left-[9px] top-4 w-4 h-4 rounded-full bg-slate-300 border-2 border-white transition-all"></div>
                         <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between gap-2">
                             <div class="flex flex-col space-y-1">
-                                <span class="font-bold text-slate-800 text-sm block">06.15 - 07.00 WIB</span>
+                                <span class="font-bold text-slate-800 text-sm block">06.00 - 16.00 WIB</span>
                                 <span class="status-badge hidden text-[10px] px-2.5 py-0.5 rounded-full font-bold"></span>
                             </div>
                             <a href="cariTiket.php" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl shadow transition-colors shrink-0">Pesan Tiket</a>
@@ -274,7 +274,7 @@
                         <div class="dot absolute -left-[9px] top-4 w-4 h-4 rounded-full bg-slate-300 border-2 border-white transition-all"></div>
                         <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between gap-2">
                             <div class="flex flex-col space-y-1">
-                                <span class="font-bold text-slate-800 text-sm block">07.00 - 07.45 WIB</span>
+                                <span class="font-bold text-slate-800 text-sm block">06.00 - 16.00 WIB</span>
                                 <span class="status-badge hidden text-[10px] px-2.5 py-0.5 rounded-full font-bold"></span>
                             </div>
                             <a href="cariTiket.php" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl shadow transition-colors shrink-0">Pesan Tiket</a>
@@ -284,7 +284,7 @@
                         <div class="dot absolute -left-[9px] top-4 w-4 h-4 rounded-full bg-slate-300 border-2 border-white transition-all"></div>
                         <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between gap-2">
                             <div class="flex flex-col space-y-1">
-                                <span class="font-bold text-slate-800 text-sm block">08.00 - 08.45 WIB</span>
+                                <span class="font-bold text-slate-800 text-sm block">06.00 - 16.00 WIB</span>
                                 <span class="status-badge hidden text-[10px] px-2.5 py-0.5 rounded-full font-bold"></span>
                             </div>
                             <a href="cariTiket.php" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl shadow transition-colors shrink-0">Pesan Tiket</a>
@@ -294,7 +294,7 @@
                         <div class="dot absolute -left-[9px] top-4 w-4 h-4 rounded-full bg-slate-300 border-2 border-white transition-all"></div>
                         <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between gap-2">
                             <div class="flex flex-col space-y-1">
-                                <span class="font-bold text-slate-800 text-sm block">10.15 - 11.00 WIB</span>
+                                <span class="font-bold text-slate-800 text-sm block">06.00 - 16.00 WIB</span>
                                 <span class="status-badge hidden text-[10px] px-2.5 py-0.5 rounded-full font-bold"></span>
                             </div>
                             <a href="cariTiket.php" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl shadow transition-colors shrink-0">Pesan Tiket</a>
@@ -304,7 +304,7 @@
                         <div class="dot absolute -left-[9px] top-4 w-4 h-4 rounded-full bg-slate-300 border-2 border-white transition-all"></div>
                         <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between gap-2">
                             <div class="flex flex-col space-y-1">
-                                <span class="font-bold text-slate-800 text-sm block">12.15 - 13.00 WIB</span>
+                                <span class="font-bold text-slate-800 text-sm block">06.00 - 16.00 WIB</span>
                                 <span class="status-badge hidden text-[10px] px-2.5 py-0.5 rounded-full font-bold"></span>
                             </div>
                             <a href="cariTiket.php" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl shadow transition-colors shrink-0">Pesan Tiket</a>
@@ -314,7 +314,7 @@
                         <div class="dot absolute -left-[9px] top-4 w-4 h-4 rounded-full bg-slate-300 border-2 border-white transition-all"></div>
                         <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between gap-2">
                             <div class="flex flex-col space-y-1">
-                                <span class="font-bold text-slate-800 text-sm block">14.00 - 14.45 WIB</span>
+                                <span class="font-bold text-slate-800 text-sm block">06.00 - 15.30 WIB</span>
                                 <span class="status-badge hidden text-[10px] px-2.5 py-0.5 rounded-full font-bold"></span>
                             </div>
                             <a href="cariTiket.php" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl shadow transition-colors shrink-0">Pesan Tiket</a>
@@ -328,7 +328,7 @@
                         <div class="dot absolute -left-[9px] top-4 w-4 h-4 rounded-full bg-slate-300 border-2 border-white transition-all"></div>
                         <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between gap-2">
                             <div class="flex flex-col space-y-1">
-                                <span class="font-bold text-slate-800 text-sm block">06.30 - 07.15 WIB</span>
+                                <span class="font-bold text-slate-800 text-sm block">06.00 - 16.00 WIB</span>
                                 <span class="status-badge hidden text-[10px] px-2.5 py-0.5 rounded-full font-bold"></span>
                             </div>
                             <a href="cariTiket.php" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl shadow transition-colors shrink-0">Pesan Tiket</a>
@@ -338,7 +338,7 @@
                         <div class="dot absolute -left-[9px] top-4 w-4 h-4 rounded-full bg-slate-300 border-2 border-white transition-all"></div>
                         <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between gap-2">
                             <div class="flex flex-col space-y-1">
-                                <span class="font-bold text-slate-800 text-sm block">07.15 - 08.00 WIB</span>
+                                <span class="font-bold text-slate-800 text-sm block">06.00 - 16.00 WIB</span>
                                 <span class="status-badge hidden text-[10px] px-2.5 py-0.5 rounded-full font-bold"></span>
                             </div>
                             <a href="cariTiket.php" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl shadow transition-colors shrink-0">Pesan Tiket</a>
@@ -348,7 +348,7 @@
                         <div class="dot absolute -left-[9px] top-4 w-4 h-4 rounded-full bg-slate-300 border-2 border-white transition-all"></div>
                         <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between gap-2">
                             <div class="flex flex-col space-y-1">
-                                <span class="font-bold text-slate-800 text-sm block">08.00 - 08.45 WIB</span>
+                                <span class="font-bold text-slate-800 text-sm block">06.00 - 16.00 WIB</span>
                                 <span class="status-badge hidden text-[10px] px-2.5 py-0.5 rounded-full font-bold"></span>
                             </div>
                             <a href="cariTiket.php" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl shadow transition-colors shrink-0">Pesan Tiket</a>
@@ -358,7 +358,7 @@
                         <div class="dot absolute -left-[9px] top-4 w-4 h-4 rounded-full bg-slate-300 border-2 border-white transition-all"></div>
                         <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between gap-2">
                             <div class="flex flex-col space-y-1">
-                                <span class="font-bold text-slate-800 text-sm block">11.00 - 11.45 WIB</span>
+                                <span class="font-bold text-slate-800 text-sm block">06.00 - 16.00 WIB</span>
                                 <span class="status-badge hidden text-[10px] px-2.5 py-0.5 rounded-full font-bold"></span>
                             </div>
                             <a href="cariTiket.php" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl shadow transition-colors shrink-0">Pesan Tiket</a>
@@ -368,7 +368,7 @@
                         <div class="dot absolute -left-[9px] top-4 w-4 h-4 rounded-full bg-slate-300 border-2 border-white transition-all"></div>
                         <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between gap-2">
                             <div class="flex flex-col space-y-1">
-                                <span class="font-bold text-slate-800 text-sm block">13.00 - 13.45 WIB</span>
+                                <span class="font-bold text-slate-800 text-sm block">06.00 - 16.00 WIB</span>
                                 <span class="status-badge hidden text-[10px] px-2.5 py-0.5 rounded-full font-bold"></span>
                             </div>
                             <a href="cariTiket.php" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl shadow transition-colors shrink-0">Pesan Tiket</a>
@@ -378,7 +378,7 @@
                         <div class="dot absolute -left-[9px] top-4 w-4 h-4 rounded-full bg-slate-300 border-2 border-white transition-all"></div>
                         <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between gap-2">
                             <div class="flex flex-col space-y-1">
-                                <span class="font-bold text-slate-800 text-sm block">16.15 - 17.00 WIB</span>
+                                <span class="font-bold text-slate-800 text-sm block">06.00 - 16.20 WIB</span>
                                 <span class="status-badge hidden text-[10px] px-2.5 py-0.5 rounded-full font-bold"></span>
                             </div>
                             <a href="cariTiket.php" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl shadow transition-colors shrink-0">Pesan Tiket</a>
@@ -416,7 +416,7 @@
                         <i class="fa-solid fa-ticket text-damri-amber/80"></i>
                     </div>
                     <p class="text-sm font-semibold leading-snug text-white">
-                        Pesan kursi kapan saja sebelum berangkat ke halte tanpa antre dadakan.
+                        Pilih jadwal kapan saja sebelum berangkat ke halte tanpa antre dadakan.
                     </p>
                 </div>
 
@@ -426,7 +426,7 @@
                         <i class="fa-solid fa-route text-damri-amber/80"></i>
                     </div>
                     <p class="text-sm font-semibold leading-snug text-white">
-                        Acuan keberangkatan rutin kampus via Tol Palindra biar estimasi waktu makin jelas.
+                        Acuan keberangkatan rutin kampus terhadap jadwal biar estimasi waktu makin jelas.
                     </p>
                 </div>
 
@@ -436,7 +436,7 @@
                         <i class="fa-solid fa-wallet text-damri-amber/80"></i>
                     </div>
                     <p class="text-sm font-semibold leading-snug text-white">
-                        Tarif ramah mahasiswa dengan opsi pembayaran digital yang praktis.
+                        Tarif ramah dengan opsi pembayaran digital yang praktis.
                     </p>
                 </div>
 
@@ -546,16 +546,16 @@
 
                         <div class="pt-3 flex flex-col space-y-3">
                             <div class="flex items-start gap-3">
-                                <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">✓</div>
+                                <div class="w-6 h-6 rounded-full bg-damri-amber text-damri-navy flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">✓</div>
                                 <p class="text-xs text-slate-700 font-medium">Armada bus ber-AC dan terawat secara berkala untuk kenyamanan selama perjalanan.</p>
                             </div>
                             <div class="flex items-start gap-3">
-                                <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">✓</div>
+                                <div class="w-6 h-6 rounded-full bg-damri-amber text-damri-navy flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">✓</div>
                                 <p class="text-xs text-slate-700 font-medium">Pilihan titik pemberhentian strategis di lingkungan internal maupun luar kampus.</p>
                             </div>
                             <div class="flex items-start gap-3">
-                                <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">✓</div>
-                                <p class="text-xs text-slate-700 font-medium">Tarif subsidi khusus mahasiswa Universitas Sriwijaya.</p>
+                                <div class="w-6 h-6 rounded-full bg-damri-amber text-damri-navy flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">✓</div>
+                                <p class="text-xs text-slate-700 font-medium">Tarif terjangkau bagi civitas akademika Universitas Sriwijaya.</p>
                             </div>
                         </div>
                     </div>

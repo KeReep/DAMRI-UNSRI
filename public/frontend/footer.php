@@ -15,9 +15,10 @@
                 <h5 class="text-damri-amber font-bold text-xs tracking-wider uppercase">Tautan Cepat</h5>
                 <ul class="flex flex-col space-y-1.5 text-xs text-slate-400">
                     <li><a href="index.php#beranda" class="footer text-white hover:text-damri-amber transition-colors text-xs">Beranda</a></li>
-                    <li><a href="cariTiket.php" class="footer text-white hover:text-damri-amber transition-colors text-xs">Pesan Tiket</a></li>
-                    <li><a href="index.php#jadwal" class="footer text-white hover:text-damri-amber transition-colors text-xs">Jadwal</a></li>
+                    <li><a href="cariTiket.php" class="footer text-white hover:text-damri-amber transition-colors text-xs">Cari Tiket</a></li>
                     <li><a href="index.php#rute" class="footer text-white hover:text-damri-amber transition-colors text-xs">Rute</a></li>
+                    <li><a href="index.php#jadwal" class="footer text-white hover:text-damri-amber transition-colors text-xs">Jadwal</a></li>
+                    <li><a href="index.php#informasi" class="footer text-white hover:text-damri-amber transition-colors text-xs">Informasi</a></li>
                 </ul>
             </div>
 
@@ -34,7 +35,7 @@
                     </li>
                     <li class="flex text-white hover:text-damri-amber transition-colors items-center gap-2.5">
                         <i class="fa-solid fa-location-dot text-damri-amber text-xs"></i>
-                        <span>Palembang, Sumatera Selatan</span>
+                        <span>Universitas Sriwijaya</span>
                     </li>
                 </ul>
             </div>

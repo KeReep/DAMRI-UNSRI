@@ -78,7 +78,6 @@ function renderBuses() {
         <div class="flex flex-col items-center flex-1 min-w-0 px-1 sm:px-2">
             <p class="text-xs font-bold text-amber-700">${b.durasi} menit</p>
             <div class="my-1.5 h-px bg-slate-300 w-full lg:w-36"></div>
-            <p class="text-[11px] sm:text-xs text-slate-400 truncate max-w-full">${b.via}</p>
         </div>
         <div class="flex flex-col shrink-0 text-right lg:text-left min-w-[52px] sm:min-w-[64px]">
             <p class="text-lg sm:text-xl font-bold text-slate-900">${b.tiba}</p>
